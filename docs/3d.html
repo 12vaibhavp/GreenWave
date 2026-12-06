@@ -373,9 +373,14 @@
       <div id="dzp-alert" class="alert-pill">
         ⚠️ DZP: DILEMMA ZONE HOLD ACTIVE
       </div>
-      <div class="hud-card status-badge badge-green" id="phase-badge">
-        <span class="pulse-dot"></span>
-        <span id="phase-text">NORTH-SOUTH GREEN (0s)</span>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+        <div class="hud-card status-badge badge-green" id="phase-badge">
+          <span class="pulse-dot"></span>
+          <span id="phase-text">NORTH-SOUTH GREEN (0s)</span>
+        </div>
+        <div id="decision-reason" style="font-size:0.7rem; font-weight:700; color:#cbd5e1; background:rgba(15,23,42,0.82); padding:4px 10px; border-radius:6px; border:1px solid rgba(51,65,85,0.6);">
+          VAC V-BOT · Sensing S1/S2/S3
+        </div>
       </div>
     </div>
   </div>
@@ -467,8 +472,8 @@
           <div id="stat-served" class="metric-val" style="color:#10b981;">0</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-label">QUEUE</div>
-          <div id="stat-queue" class="metric-val" style="color:#f59e0b;">0</div>
+          <div class="metric-label">AVG WAIT</div>
+          <div id="stat-wait" class="metric-val" style="color:#f59e0b;">0.0s</div>
         </div>
         <div class="metric-cell">
           <div class="metric-label">DZP HOLDS</div>
@@ -479,12 +484,12 @@
           <div id="stat-collisions" class="metric-val" style="color:#10b981;">0</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-label">LANE CHANGES</div>
-          <div id="stat-lc" class="metric-val" style="color:#a78bfa;">0</div>
+          <div class="metric-label">QUEUE</div>
+          <div id="stat-queue" class="metric-val" style="color:#a78bfa;">0</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-label">RENDER FPS</div>
-          <div id="stat-fps" class="metric-val" style="color:#e2e8f0;">60</div>
+          <div class="metric-label">FPS / LC</div>
+          <div id="stat-fps" class="metric-val" style="color:#e2e8f0;">60 / 0</div>
         </div>
       </div>
     </div>
@@ -494,6 +499,9 @@
   <div class="hud-bottom">
     <button class="btn btn-active" id="btn-toggle-ctrl" onclick="toggleController()">
       🤖 Controller: VAC V-BOT
+    </button>
+    <button class="btn" id="btn-flow" onclick="cycleFlowScenario()">
+      🌊 Flow: Balanced (50/50)
     </button>
     <button class="btn" onclick="spawnTrafficSurge()">
       ⚡ Rush Hour Surge (14 Veh)
@@ -550,6 +558,9 @@
       PREDICTION_HORIZONS: [0.45, 0.95, 1.5],
       MIN_GREEN: 10.0,
       MAX_GREEN: 45.0,
+      FIXED_GREEN_TIME: 30.0,
+      GAP_OUT_TIME: 3.0,
+      URGENCY_SWITCH_THRESHOLD: 4.0,
       YELLOW_TIME: 3.0,
       MAX_ALL_RED_TIME: 3.5,
       V_LIMIT: 13.89,
@@ -751,6 +762,7 @@
         this.isBraking = false;
         this.hasCrossed = false;
         this.predictiveAlert = false;
+        this.waitTime = 0.0;
 
         this.x = 0;
         this.z = 0;
@@ -835,10 +847,14 @@
         this.nextPhaseAfterAllRed = 2;
 
         this.isVacMode = true;
+        this.flowMode = "balanced"; // "balanced" | "unbalanced" | "peak"
+        this.gapOutTimer = 0.0;
+        this.decisionReason = "VAC V-BOT · Sensing S1/S2/S3";
         this.spawnTimer = 0.0;
         this.simTime = 0.0;
 
         this.totalPassed = 0;
+        this.completedWaitSum = 0.0;
         this.totalDzpHolds = 0;
         this.wasDilemmaActive = false;
         this.dilemmaActiveNow = false;
@@ -869,7 +885,10 @@
         this.phaseTimer = 0.0;
         this.allRedTimer = 0.0;
         this.inAllRedClearance = false;
+        this.gapOutTimer = 0.0;
+        this.decisionReason = this.isVacMode ? "VAC V-BOT · Sensing S1/S2/S3" : "FIXED-TIME · 30s Locked Timer";
         this.totalPassed = 0;
+        this.completedWaitSum = 0.0;
         this.totalDzpHolds = 0;
         this.wasDilemmaActive = false;
         this.dilemmaActiveNow = false;
@@ -884,9 +903,19 @@
         }
       }
 
+      pickFlowApproach() {
+        if (this.flowMode === "unbalanced") {
+          // Matches experiments/scenarios.py unbalanced (80% N-S, 20% E-W)
+          return Math.random() < 0.80
+            ? (Math.random() < 0.5 ? "N" : "S")
+            : (Math.random() < 0.5 ? "E" : "W");
+        }
+        return APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
+      }
+
       // Safe spawn: never spawns overlapping an existing vehicle
-      spawnVehicle(forceApproach = null, forceType = null, forceLane = null) {
-        const approach = forceApproach || APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
+      spawnVehicle(forceApproach = null, forceType = null, forceLane = null, preferredDist = null) {
+        const approach = forceApproach || this.pickFlowApproach();
         const laneIdx = forceLane !== null ? forceLane : (Math.random() < 0.5 ? 0 : 1);
 
         let type = forceType;
@@ -896,18 +925,17 @@
         }
         const spec = VEHICLE_SPECS[type];
         const minSpawnClearance = spec.length + 7.5;
-        let spawnDist = 154.0 + Math.random() * 14.0;
+        let spawnDist = preferredDist !== null ? preferredDist : (152.0 + Math.random() * 14.0);
 
         // Collect vehicles on this approach & lane (or changing into it)
         const sameLane = this.vehicles.filter(
           v => v.approach === approach && (v.laneIdx === laneIdx || v.targetLaneIdx === laneIdx)
         );
-        // Find furthest upstream vehicle
         for (let i = 0; i < sameLane.length; i++) {
           const other = sameLane[i];
-          const requiredDist = other.distance + other.halfLen + spec.length * 0.5 + SIM_CONSTANTS.MIN_SAFETY_GAP + 4.0;
-          if (other.distance > spawnDist - minSpawnClearance) {
-            spawnDist = Math.max(spawnDist, requiredDist);
+          const minSep = other.halfLen + spec.length * 0.5 + SIM_CONSTANTS.MIN_SAFETY_GAP + 4.0;
+          if (Math.abs(other.distance - spawnDist) < minSep + 3.0) {
+            spawnDist = Math.max(spawnDist, other.distance + minSep + 1.0);
           }
         }
 
@@ -1002,12 +1030,14 @@
         // Handle All-Red Safety Clearance between phases
         if (this.inAllRedClearance) {
           this.allRedTimer += dt;
+          this.decisionReason = "ALL-RED · Clearing Junction";
           const prevAxis = (this.nextPhaseAfterAllRed === 2) ? "NS" : "EW";
           if (!this.isIntersectionBoxOccupiedBy(prevAxis) || this.allRedTimer >= SIM_CONSTANTS.MAX_ALL_RED_TIME) {
             this.inAllRedClearance = false;
             this.allRedTimer = 0.0;
             this.currentPhase = this.nextPhaseAfterAllRed;
             this.phaseTimer = 0.0;
+            this.gapOutTimer = 0.0;
           }
           return;
         }
@@ -1019,17 +1049,18 @@
         if (isYellow) {
           this.dilemmaActiveNow = false;
           this.wasDilemmaActive = false;
+          this.decisionReason = this.isVacMode ? "VAC V-BOT · Yellow Clearance" : "FIXED-TIME · Yellow Clearance";
           if (this.phaseTimer >= SIM_CONSTANTS.YELLOW_TIME) {
             const targetGreen = (this.currentPhase + 1) % 4;
             const clearingAxis = isNS ? "NS" : "EW";
             if (this.isIntersectionBoxOccupiedBy(clearingAxis)) {
-              // Hold All-Red until intersection physically clears!
               this.inAllRedClearance = true;
               this.allRedTimer = 0.0;
               this.nextPhaseAfterAllRed = targetGreen;
             } else {
               this.currentPhase = targetGreen;
               this.phaseTimer = 0.0;
+              this.gapOutTimer = 0.0;
             }
           }
           return;
@@ -1038,7 +1069,9 @@
         if (!this.isVacMode) {
           this.dilemmaActiveNow = false;
           this.emergencyActiveNow = false;
-          if (this.phaseTimer >= 28.0) {
+          this.gapOutTimer = 0.0;
+          this.decisionReason = `FIXED-TIME · Locked 30s (${Math.max(0, Math.ceil(SIM_CONSTANTS.FIXED_GREEN_TIME - this.phaseTimer))}s left)`;
+          if (this.phaseTimer >= SIM_CONSTANTS.FIXED_GREEN_TIME) {
             this.currentPhase = (this.currentPhase + 1) % 4;
             this.phaseTimer = 0.0;
           }
@@ -1051,12 +1084,13 @@
 
         if (nsEmergency || ewEmergency) {
           this.emergencyActiveNow = true;
-          if (nsEmergency && !isNS && this.phaseTimer >= 4.0) {
+          this.decisionReason = "VAC V-BOT · Emergency Preemption";
+          if (nsEmergency && !isNS && this.phaseTimer >= 3.0) {
             this.currentPhase = 3; // EW Yellow -> NS Green
             this.phaseTimer = 0.0;
             return;
           }
-          if (ewEmergency && isNS && this.phaseTimer >= 4.0) {
+          if (ewEmergency && isNS && this.phaseTimer >= 3.0) {
             this.currentPhase = 1; // NS Yellow -> EW Green
             this.phaseTimer = 0.0;
             return;
@@ -1068,12 +1102,41 @@
           this.emergencyActiveNow = false;
         }
 
-        // 2. Dilemma Zone Protection (DZP)
+        // 2. Gap-Out & Urgency Evaluation (mirrors sumo/controllers/vac_vbot.py)
         const activeStats = isNS ? [n, s] : [e, w];
-        const dilemmaDetected = activeStats.some(arm => arm.s2Risk && this.phaseTimer < SIM_CONSTANTS.MAX_GREEN);
+        const oppStats = isNS ? [e, w] : [n, s];
+        const activeDemand = activeStats[0].s1Count + activeStats[1].s1Count + activeStats[0].s3Count + activeStats[1].s3Count;
+        const oppDemand = oppStats[0].s1Count + oppStats[1].s1Count + oppStats[0].s3Count + oppStats[1].s3Count;
 
-        if (dilemmaDetected) {
+        if (activeDemand === 0) {
+          this.gapOutTimer += dt;
+        } else {
+          this.gapOutTimer = 0.0;
+        }
+
+        const activeUrg = isNS ? this.lastUrgencyNS : this.lastUrgencyEW;
+        const oppUrg = isNS ? this.lastUrgencyEW : this.lastUrgencyNS;
+
+        let wantsSwitch = false;
+        let switchReason = "";
+        if (this.phaseTimer >= SIM_CONSTANTS.MAX_GREEN) {
+          wantsSwitch = true;
+          switchReason = "VAC V-BOT · Max Green Switch";
+        } else if (this.phaseTimer >= SIM_CONSTANTS.MIN_GREEN) {
+          if (this.gapOutTimer >= SIM_CONSTANTS.GAP_OUT_TIME && oppDemand > 0) {
+            wantsSwitch = true;
+            switchReason = "VAC V-BOT · Gap-Out Early Switch";
+          } else if ((oppUrg - activeUrg) >= SIM_CONSTANTS.URGENCY_SWITCH_THRESHOLD) {
+            wantsSwitch = true;
+            switchReason = "VAC V-BOT · Urgency Switch";
+          }
+        }
+
+        // 3. Dilemma Zone Protection (DZP) when switch is imminent
+        const dilemmaDetected = activeStats.some(arm => arm.s2Risk);
+        if (dilemmaDetected && wantsSwitch && this.phaseTimer < (SIM_CONSTANTS.MAX_GREEN + 5.0)) {
           this.dilemmaActiveNow = true;
+          this.decisionReason = "VAC V-BOT · DZP Safety Hold (+Green)";
           if (!this.wasDilemmaActive) {
             this.totalDzpHolds++;
           }
@@ -1084,20 +1147,20 @@
           this.wasDilemmaActive = false;
         }
 
-        // 3. Min / Max Green Safety Bounds
-        if (this.phaseTimer < SIM_CONSTANTS.MIN_GREEN) return;
-        if (this.phaseTimer >= SIM_CONSTANTS.MAX_GREEN) {
+        if (wantsSwitch) {
+          this.decisionReason = switchReason;
           this.currentPhase = (this.currentPhase + 1) % 4;
           this.phaseTimer = 0.0;
+          this.gapOutTimer = 0.0;
           return;
         }
 
-        // 4. Urgency Switching f(R,G,R,G) = g(sum x_i * S_i)
-        const activeUrg = isNS ? this.lastUrgencyNS : this.lastUrgencyEW;
-        const oppUrg = isNS ? this.lastUrgencyEW : this.lastUrgencyNS;
-        if ((oppUrg - activeUrg) >= 4.0 || (activeUrg < 0.5 && oppUrg > 1.5)) {
-          this.currentPhase = (this.currentPhase + 1) % 4;
-          this.phaseTimer = 0.0;
+        if (this.phaseTimer < SIM_CONSTANTS.MIN_GREEN) {
+          this.decisionReason = `VAC V-BOT · Min Green (${Math.ceil(SIM_CONSTANTS.MIN_GREEN - this.phaseTimer)}s)`;
+        } else if (activeDemand === 0 && oppDemand > 0) {
+          this.decisionReason = `VAC V-BOT · Gap-Out (${this.gapOutTimer.toFixed(1)}s / ${SIM_CONSTANTS.GAP_OUT_TIME.toFixed(0)}s)`;
+        } else {
+          this.decisionReason = "VAC V-BOT · Serving Active Demand";
         }
       }
 
@@ -1302,9 +1365,14 @@
 
               v.syncKinematics(lateralVel);
 
+              if (v.distance > 0 && v.speed < 1.2) {
+                v.waitTime += clampedDt;
+              }
+
               if (v.distance < -16.0 && !v.hasCrossed) {
                 v.hasCrossed = true;
                 this.totalPassed++;
+                this.completedWaitSum += v.waitTime;
               }
             }
           }
@@ -2115,6 +2183,15 @@
 
       const totalQueue = arms.N.queueCount + arms.S.queueCount + arms.E.queueCount + arms.W.queueCount;
       document.getElementById("stat-served").innerText = simCore.totalPassed;
+
+      let activeWaitSum = 0.0;
+      for (let i = 0; i < simCore.vehicles.length; i++) {
+        activeWaitSum += simCore.vehicles[i].waitTime;
+      }
+      const totalVehCount = Math.max(1, simCore.totalPassed + simCore.vehicles.length);
+      const avgWait = (simCore.completedWaitSum + activeWaitSum) / totalVehCount;
+      document.getElementById("stat-wait").innerText = `${avgWait.toFixed(1)}s`;
+
       document.getElementById("stat-queue").innerText = totalQueue;
       document.getElementById("stat-holds").innerText = simCore.totalDzpHolds;
 
@@ -2122,26 +2199,55 @@
       collEl.innerText = simCore.collisionsDetected;
       collEl.style.color = simCore.collisionsDetected === 0 ? "#10b981" : "#ef4444";
 
-      document.getElementById("stat-lc").innerText = simCore.laneChangesCount;
-      document.getElementById("stat-fps").innerText = Math.round(fps);
+      document.getElementById("stat-fps").innerText = `${Math.round(fps)} / ${simCore.laneChangesCount}`;
+      document.getElementById("decision-reason").innerText = simCore.decisionReason;
     }
 
     // -------------------------------------------------------------
     // 9. INTERACTIVE CONTROLS
     // -------------------------------------------------------------
+    let surgeTimers = [];
+
     function spawnTrafficSurge() {
+      // Spawn visible vehicles across 88m-148m so surge appears immediately on screen
       for (let i = 0; i < 14; i++) {
-        setTimeout(() => simCore.spawnVehicle(), i * 190);
+        const tid = setTimeout(() => {
+          const dist = 88.0 + Math.random() * 56.0;
+          simCore.spawnVehicle(null, null, null, dist);
+        }, i * 140);
+        surgeTimers.push(tid);
       }
     }
 
     function dispatchAmbulance() {
+      // Spawn inside visible S3 radar zone (~108m) so Emergency Preemption triggers visibly at once
       const app = APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
-      simCore.spawnVehicle(app, "ambulance", 0);
+      const spawned = simCore.spawnVehicle(app, "ambulance", 0, 108.0);
+      if (!spawned) {
+        simCore.spawnVehicle(app, "ambulance", 1, 128.0);
+      }
+    }
+
+    function cycleFlowScenario() {
+      const btn = document.getElementById("btn-flow");
+      if (simCore.flowMode === "balanced") {
+        simCore.flowMode = "unbalanced";
+        btn.innerText = "⚖️ Flow: Unbalanced 80/20";
+        btn.classList.add("btn-active");
+      } else if (simCore.flowMode === "unbalanced") {
+        simCore.flowMode = "peak";
+        btn.innerText = "🔥 Flow: Peak Surge";
+        btn.classList.add("btn-active");
+      } else {
+        simCore.flowMode = "balanced";
+        btn.innerText = "🌊 Flow: Balanced (50/50)";
+        btn.classList.remove("btn-active");
+      }
     }
 
     function toggleController() {
       simCore.isVacMode = !simCore.isVacMode;
+      simCore.gapOutTimer = 0.0;
       const btn = document.getElementById("btn-toggle-ctrl");
       const tag = document.getElementById("ctrl-mode");
       if (simCore.isVacMode) {
@@ -2149,11 +2255,13 @@
         btn.classList.add("btn-active");
         tag.innerText = "VAC V-BOT";
         tag.style.color = "#10b981";
+        simCore.decisionReason = "VAC V-BOT · Sensor-Actuated Active";
       } else {
         btn.innerText = "⏱️ Controller: FIXED-TIME";
         btn.classList.remove("btn-active");
         tag.innerText = "FIXED-TIME";
         tag.style.color = "#f59e0b";
+        simCore.decisionReason = `FIXED-TIME · Locked 30s`;
       }
     }
 
@@ -2176,21 +2284,29 @@
       if (isNight) {
         scene.background.setHex(0x070b14);
         scene.fog.color.setHex(0x070b14);
+        groundMat.color.setHex(0x050914);
+        curbMat.color.setHex(0x334155);
+        buildingMat.color.setHex(0x0f172a);
         hemiLight.intensity = 0.55;
         dirLight.intensity = 0.95;
         lampGlowMat.emissiveIntensity = 1.2;
         btn.innerText = "🌃 Night Cyberpunk";
       } else {
-        scene.background.setHex(0xdbeafe);
-        scene.fog.color.setHex(0xdbeafe);
-        hemiLight.intensity = 1.05;
-        dirLight.intensity = 1.3;
-        lampGlowMat.emissiveIntensity = 0.1;
+        scene.background.setHex(0xcfe8ff);
+        scene.fog.color.setHex(0xcfe8ff);
+        groundMat.color.setHex(0x334155);
+        curbMat.color.setHex(0x94a3b8);
+        buildingMat.color.setHex(0x475569);
+        hemiLight.intensity = 1.15;
+        dirLight.intensity = 1.35;
+        lampGlowMat.emissiveIntensity = 0.05;
         btn.innerText = "☀️ Daylight City";
       }
     }
 
     function resetSimulation() {
+      surgeTimers.forEach(id => clearTimeout(id));
+      surgeTimers = [];
       for (const mesh of meshRegistry.values()) scene.remove(mesh);
       meshRegistry.clear();
       simCore.reset(8);
@@ -2231,10 +2347,14 @@
         smoothedFps = smoothedFps * 0.92 + (1.0 / rawDt) * 0.08;
       }
 
+      const spawnRate = simCore.flowMode === "peak" ? 0.75
+                      : simCore.flowMode === "unbalanced" ? 1.10
+                      : 1.65;
+
       // Frame-rate independent fixed sub-stepping for deterministic collision avoidance
       physicsAccum += dt;
       while (physicsAccum >= FIXED_SUBSTEP) {
-        simCore.step(FIXED_SUBSTEP, 1.65);
+        simCore.step(FIXED_SUBSTEP, spawnRate);
         physicsAccum -= FIXED_SUBSTEP;
       }
 
