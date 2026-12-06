@@ -1,3 +1,13 @@
+---
+title: GREENWAVE Traffic Control
+emoji: 🚦
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🚦 GREENWAVE: Real-Time Intelligent Traffic Signal Control Using YOLO and Reinforcement Learning
 
 > **A Complete University Major Project & Research Prototype**  

@@ -3,7 +3,6 @@ FROM python:3.11-slim
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000 \
     HOST=0.0.0.0
 
 # Install system dependencies
@@ -31,8 +30,8 @@ COPY . .
 RUN mkdir -p /app/data/results /app/sumo/routes && \
     chmod -R 777 /app/data /app/sumo/routes /app/sumo/network
 
-# Expose default port
-EXPOSE 8000
+# Expose default ports (7860 for Hugging Face Spaces, 8000 for general Docker)
+EXPOSE 7860 8000
 
-# Start Uvicorn server respecting cloud platform PORT (e.g., 8000 or 7860)
-CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Start Uvicorn server respecting cloud PORT or Hugging Face SPACE_ID
+CMD ["sh", "-c", "TARGET_PORT=${PORT:-}; if [ -z \"$TARGET_PORT\" ]; then if [ -n \"$SPACE_ID\" ]; then TARGET_PORT=7860; else TARGET_PORT=8000; fi; fi; exec uvicorn backend.app.main:app --host 0.0.0.0 --port \"$TARGET_PORT\""]
