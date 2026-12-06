@@ -134,6 +134,52 @@ def stop_vision_pipeline():
     return vision_service.stop_vision()
 
 
+@router.get("/vision/status", response_model=VisionStatusResponse)
+def get_vision_status():
+    """Retrieve active YOLO vision pipeline status."""
+    st = vision_service.latest_state
+    active_veh = sum(a.vehicle_count for a in st.approaches.values()) if st else 0
+    critical = st.critical_approach if st else "None"
+    return VisionStatusResponse(
+        is_running=vision_service.is_running,
+        source=vision_service.source_path,
+        active_vehicles=active_veh,
+        total_unique_vehicles=vision_service.total_unique,
+        critical_approach=critical,
+        fps=round(vision_service.fps, 1)
+    )
+
+
+@router.get("/system/overview")
+def get_system_overview():
+    """Unified server operations snapshot for the central command dashboard."""
+    yolo_exists = Path(settings.YOLO_MODEL_PATH).exists()
+    q_table_exists = (Path(settings.MODELS_DIR) / "q_table.json").exists()
+    db_exists = Path(settings.DATABASE_PATH).exists()
+    return {
+        "status": "healthy",
+        "project": settings.PROJECT_NAME,
+        "version": settings.VERSION,
+        "timestamp": datetime.now().isoformat(),
+        "server": {"host": settings.HOST, "port": settings.PORT, "debug": settings.DEBUG},
+        "components": {
+            "sumo_available": True,
+            "yolo_weights_present": yolo_exists,
+            "q_table_loaded": q_table_exists,
+            "sqlite_db_ready": db_exists,
+            "simulation_running": simulation_service.is_running,
+            "vision_running": vision_service.is_running
+        },
+        "simulation": {
+            "controller": simulation_service.controller_name,
+            "scenario": simulation_service.scenario_name,
+            "step": simulation_service.sim.current_step if simulation_service.sim else 0,
+            "duration": simulation_service.duration,
+            "history_count": len(simulation_service.history_samples)
+        }
+    }
+
+
 @router.get("/vision/stream")
 def get_vision_mjpeg_stream():
     """Live MJPEG video stream with YOLO bounding boxes, tracks, and density gauges."""

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GREENWAVE | VAC V-BOT Intelligent Traffic Control</title>
+  <title>GREENWAVE | Unified Traffic Command Center</title>
   <link rel="stylesheet" href="/static/css/style.css">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -14,14 +14,16 @@
   <aside class="sidebar">
     <div class="brand">
       <h1><span>🚦</span> GREENWAVE</h1>
-      <p>VAC V-BOT & Multi-Sensor Control</p>
+      <p>Unified Command Center · VAC V-BOT</p>
     </div>
 
     <ul class="nav-links">
       <li><a class="nav-item active" data-page="overview">📊 Overview</a></li>
-      <li><a class="nav-item" data-page="sensors">📡 Multi-Sensor Array (S1, S2, S3)</a></li>
+      <li><a class="nav-item" data-page="twin3d">🧊 3D Digital Twin</a></li>
+      <li><a class="nav-item" data-page="sensors">📡 Multi-Sensor Array</a></li>
       <li><a class="nav-item" data-page="signal">🚥 Intersection & Signals</a></li>
-      <li><a class="nav-item" data-page="simulation">🎮 Simulation & VAC V-BOT</a></li>
+      <li><a class="nav-item" data-page="simulation">🎮 SUMO & VAC V-BOT</a></li>
+      <li><a class="nav-item" data-page="server">🖥️ Server & API Hub</a></li>
       <li><a class="nav-item" data-page="rl">🧠 Reinforcement Learning</a></li>
       <li><a class="nav-item" data-page="comparison">📈 Benchmarks & Results</a></li>
       <li><a class="nav-item" data-page="experiments">📁 Experiment Logs</a></li>
@@ -30,20 +32,36 @@
     <div class="system-status">
       <div class="status-badge">
         <span class="status-dot" id="system-status-dot"></span>
-        <span id="system-status-text">TraCI Ready</span>
+        <span id="system-status-text">Connecting...</span>
       </div>
-      <div style="margin-top:6px; font-size:0.75rem;">VAC V-BOT + Multi-Sensors</div>
+      <div style="margin-top:6px; font-size:0.74rem;">Centralized Store · All-in-One UI</div>
     </div>
   </aside>
 
   <!-- Main Content Area -->
   <main class="main-content">
 
+    <!-- Persistent Unified Top Command Bar -->
+    <div class="command-bar">
+      <div class="cmd-pills">
+        <span class="cmd-pill cmd-pill-yellow" id="cmd-server-pill">API: CHECKING</span>
+        <span class="cmd-pill cmd-pill-red" id="cmd-ws-pill">WS: CONNECTING</span>
+        <span class="cmd-pill cmd-pill-green" id="cmd-source-pill">3D TWIN ACTIVE</span>
+        <span class="cmd-pill" id="cmd-phase-pill">SIGNAL: STANDBY</span>
+      </div>
+      <div class="cmd-actions">
+        <button class="btn btn-primary btn-sm" onclick="startSimulation()">▶ Start SUMO</button>
+        <button class="btn btn-danger btn-sm" onclick="stopSimulation()">⏹ Stop SUMO</button>
+        <button class="btn btn-secondary btn-sm" onclick="switchTab('twin3d')">🧊 Open 3D Twin</button>
+        <button class="btn btn-secondary btn-sm" onclick="switchTab('server')">🖥️ Server Hub</button>
+      </div>
+    </div>
+
     <!-- PAGE 1: OVERVIEW -->
     <section id="page-overview" class="page-section active">
       <div class="section-header">
-        <h2>Executive Overview</h2>
-        <p>Real-Time Intelligent Traffic Signal Control using Multi-Stage Sensor Arrays (S1, S2, S3), Dilemma Zone Protection, and VAC V-BOT Autonomous Control.</p>
+        <h2>Executive Command Overview</h2>
+        <p>Single Unified Dashboard synchronizing Multi-Stage Physical Sensors (S1, S2, S3), Live SUMO Microsimulation, 3D Digital Twin, and FastAPI Server Operations.</p>
       </div>
 
       <div class="kpi-grid">
@@ -53,9 +71,9 @@
           <span class="kpi-sub">Vehicle-Actuated + Dilemma Protection</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-title">Total Vehicles Served</span>
+          <span class="kpi-title">Vehicles Served</span>
           <div class="kpi-value" id="kpi-throughput">0</div>
-          <span class="kpi-sub">Vehicles cleared through intersection</span>
+          <span class="kpi-sub">Cleared through intersection</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-title">Intersection Queue</span>
@@ -63,35 +81,40 @@
           <span class="kpi-sub">Currently halted vehicles</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-title">Total Waiting Time</span>
+          <span class="kpi-title">Waiting Time</span>
           <div class="kpi-value" id="kpi-wait">0.0s</div>
-          <span class="kpi-sub">Cumulative approach delay</span>
+          <span class="kpi-sub">Live delay telemetry</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Fuel &amp; CO₂ (SUMO)</span>
+          <div class="kpi-value" id="kpi-fuel" style="font-size:1.35rem; color:var(--accent-blue);">0.0 ml</div>
+          <span class="kpi-sub" id="kpi-co2">0.0 g CO₂</span>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="panel">
           <h3 class="panel-title">System Architecture: Sensor-Actuated Model</h3>
-          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin-bottom:16px;">
-            Replaces vision with all-weather physical sensor arrays and Dilemma Zone Protection (DZP):
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin-bottom:14px;">
+            Unified control loop fusing all-weather roadside sensors with Dilemma Zone Protection (DZP) and 3D OBB validation:
           </p>
           <ul style="font-size:0.85rem; color:var(--text-secondary); line-height:1.8; margin-left:20px;">
-            <li><strong>S1: Inductive Loops (15m):</strong> Precise vehicle presence & stopped queue counting.</li>
-            <li><strong>S2: Dilemma Zone Sensors (50m):</strong> Prevents red-light running by extending green for fast vehicles.</li>
-            <li><strong>S3: mmWave Doppler Radar (100m):</strong> Tracks advance approach speeds & arrival ETAs (t = d / v).</li>
-            <li><strong>VAC V-BOT Decision Engine:</strong> Computes weighted urgency f(R,G,R,G) = g(&sum; x_i S_i).</li>
+            <li><strong>S1 Inductive Loops (15m):</strong> Precise vehicle presence &amp; stopped queue counting.</li>
+            <li><strong>S2 Dilemma Sensors (50m):</strong> Extends green for fast vehicles (`>= 7.0 m/s`) to eliminate amber-zone traps.</li>
+            <li><strong>S3 mmWave Radar (100m):</strong> Tracks approach speeds &amp; arrival ETAs (`t = d / v`).</li>
+            <li><strong>VAC V-BOT Decision Engine:</strong> Computes weighted urgency `f(R,G,R,G) = g(Σ x_i S_i)` with 3s gap-out.</li>
           </ul>
         </div>
 
         <div class="panel">
-          <h3 class="panel-title">Key Benchmark Findings</h3>
+          <h3 class="panel-title">Key Benchmark Findings (SUMO 45-Run Study)</h3>
           <div class="table-container">
             <table>
               <thead>
                 <tr>
                   <th>Traffic Scenario</th>
                   <th>Fixed-Time Wait</th>
-                  <th>VAC V-BOT Wait</th>
+                  <th>Adaptive / VAC Wait</th>
                   <th>Reduction %</th>
                 </tr>
               </thead>
@@ -107,27 +130,95 @@
       </div>
     </section>
 
-    <!-- PAGE 2: MULTI-SENSOR ARRAY (S1, S2, S3) -->
+    <!-- PAGE 2: INTEGRATED 3D DIGITAL TWIN -->
+    <section id="page-twin3d" class="page-section">
+      <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2>3D Digital Twin (Three.js · OBB/SAT · IDM+ACC+PID)</h2>
+          <p>Directly integrated 3D simulation controlled via centralized state — orbit with mouse, switch controllers, or link to live SUMO phases.</p>
+        </div>
+        <div class="btn-group" style="margin-top:0;">
+          <button class="btn btn-secondary btn-sm" onclick="set3DCamera('iso')">🎥 3D View</button>
+          <button class="btn btn-secondary btn-sm" onclick="set3DCamera('top')">🛰️ Top-Down</button>
+          <button class="btn btn-secondary btn-sm" onclick="set3DCamera('north')">🚘 North POV</button>
+          <button class="btn btn-secondary btn-sm" onclick="set3DCamera('east')">📡 East POV</button>
+        </div>
+      </div>
+
+      <div class="twin-layout">
+        <!-- Live Embedded 3D Viewport + Control Dock -->
+        <div class="twin-viewport-card">
+          <iframe id="twin-3d-iframe" class="twin-iframe" src="/3d?embedded=1" title="GREENWAVE 3D Digital Twin"></iframe>
+          <div class="twin-toolbar">
+            <button class="btn btn-primary btn-sm" id="t3d-btn-ctrl" onclick="toggle3DController()">🤖 3D Mode: VAC V-BOT</button>
+            <button class="btn btn-secondary btn-sm" onclick="set3DFlowMode('balanced')">🌊 Balanced</button>
+            <button class="btn btn-secondary btn-sm" onclick="set3DFlowMode('unbalanced')">⚖️ Unbalanced 80/20</button>
+            <button class="btn btn-secondary btn-sm" onclick="set3DFlowMode('peak')">🔥 Peak Surge</button>
+            <button class="btn btn-secondary btn-sm" onclick="trigger3DSurge()">⚡ +14 Cars</button>
+            <button class="btn btn-danger btn-sm" onclick="trigger3DAmbulance()">🚑 Ambulance</button>
+            <button class="btn btn-secondary btn-sm" id="t3d-btn-sensors" onclick="toggle3DSensors()">📡 Sensors: ON</button>
+            <button class="btn btn-secondary btn-sm" id="t3d-btn-obb" onclick="toggle3DOBB()">🛡️ Safety OBB: OFF</button>
+            <button class="btn btn-secondary btn-sm" id="t3d-btn-tod" onclick="toggle3DDayNight()">🌃 Night Mode</button>
+            <button class="btn btn-secondary btn-sm" id="t3d-btn-link" onclick="toggle3DBackendLink()">🔗 SUMO Sync: OFF</button>
+            <button class="btn btn-secondary btn-sm" onclick="reset3DTwin()">↺ Reset 3D</button>
+          </div>
+        </div>
+
+        <!-- Synchronized 3D Telemetry & Physics Diagnostics -->
+        <div class="twin-side-card">
+          <div class="panel" style="margin-bottom:0; padding:18px;">
+            <h3 class="panel-title" style="margin-bottom:10px;">Live 3D Decision Engine</h3>
+            <div id="t3d-reason" style="font-size:0.82rem; font-weight:700; color:var(--accent-green); margin-bottom:12px;">
+              VAC V-BOT · Sensing S1/S2/S3
+            </div>
+
+            <div style="font-size:0.75rem; color:var(--text-secondary); display:flex; justify-content:space-between;">
+              <span>N-S Axis Urgency</span><strong id="t3d-urg-ns-val">0.0</strong>
+            </div>
+            <div class="urgency-track"><div id="t3d-urg-ns-bar" class="urgency-fill" style="background:var(--accent-green);"></div></div>
+
+            <div style="font-size:0.75rem; color:var(--text-secondary); display:flex; justify-content:space-between;">
+              <span>E-W Axis Urgency</span><strong id="t3d-urg-ew-val">0.0</strong>
+            </div>
+            <div class="urgency-track"><div id="t3d-urg-ew-bar" class="urgency-fill" style="background:var(--accent-blue);"></div></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0; padding:18px;">
+            <h3 class="panel-title" style="margin-bottom:10px;">Physics &amp; Safety Telemetry</h3>
+            <div class="mini-stat-grid">
+              <div class="mini-stat"><div class="mini-stat-label">Passed</div><div class="mini-stat-val" id="t3d-passed" style="color:var(--accent-green);">0</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">Avg Wait</div><div class="mini-stat-val" id="t3d-wait" style="color:var(--accent-yellow);">0.0s</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">DZP Holds</div><div class="mini-stat-val" id="t3d-holds" style="color:var(--accent-blue);">0</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">OBB Collisions</div><div class="mini-stat-val" id="t3d-collisions" style="color:var(--accent-green);">0</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">Lane Changes</div><div class="mini-stat-val" id="t3d-lc" style="color:var(--accent-purple);">0</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">Render FPS</div><div class="mini-stat-val" id="t3d-fps">60</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MULTI-SENSOR ARRAY (S1, S2, S3) -->
     <section id="page-sensors" class="page-section">
       <div class="section-header">
         <h2>Multi-Stage Traffic Sensor Array (S1, S2, S3)</h2>
-        <p>Physical sensor telemetry: Inductive Loops, Ultrasonic Dilemma Detectors, and mmWave Doppler Radar.</p>
+        <p>Real-time roadside telemetry from Inductive Loops (15m), Dilemma Zone Sensors (50m), and mmWave Doppler Radar (100m).</p>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-title">S1: Stopline Loops (15m)</span>
-          <div class="kpi-value" style="color:#3b82f6;">Queue & Pres</div>
+          <div class="kpi-value" style="color:#3b82f6;">Queue &amp; Pres</div>
           <span class="kpi-sub">Inductive Loop Detectors</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-title">S2: Dilemma Sensor (50m)</span>
-          <div class="kpi-value" style="color:#f59e0b;">Safety & DZP</div>
+          <div class="kpi-value" style="color:#f59e0b;">Safety &amp; DZP</div>
           <span class="kpi-sub">Collision Prevention</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-title">S3: Doppler Radar (100m)</span>
-          <div class="kpi-value" style="color:#10b981;">Speed & ETA</div>
+          <div class="kpi-value" style="color:#10b981;">Speed &amp; ETA</div>
           <span class="kpi-sub">Advance Arrival Tracking</span>
         </div>
       </div>
@@ -185,11 +276,11 @@
       </div>
     </section>
 
-    <!-- PAGE 3: INTERSECTION & SIGNALS -->
+    <!-- PAGE 4: INTERSECTION & SIGNALS -->
     <section id="page-signal" class="page-section">
       <div class="section-header">
-        <h2>Traffic Signal & Intersection Monitor</h2>
-        <p>Live schematic showing current signal phases, active green timers, and approach queues.</p>
+        <h2>Traffic Signal &amp; Intersection Monitor</h2>
+        <p>Live schematic synchronized across SUMO and 3D Digital Twin showing active signal phases and approach queues.</p>
       </div>
 
       <div class="grid-2">
@@ -200,7 +291,6 @@
             <div class="road-ew"></div>
             <div class="intersection-center">Junction C</div>
 
-            <!-- Signal Badges -->
             <div class="signal-badge sig-north sig-green" id="sig-north-badge">North: GREEN</div>
             <div class="signal-badge sig-south sig-green" id="sig-south-badge">South: GREEN</div>
             <div class="signal-badge sig-east sig-red" id="sig-east-badge">East: RED</div>
@@ -209,7 +299,7 @@
         </div>
 
         <div class="panel">
-          <h3 class="panel-title">Approach Queue & Density Breakdown</h3>
+          <h3 class="panel-title">Approach Queue &amp; Density Breakdown</h3>
           <div class="table-container">
             <table>
               <thead>
@@ -233,11 +323,11 @@
       </div>
     </section>
 
-    <!-- PAGE 4: SIMULATION CONTROL -->
+    <!-- PAGE 5: SUMO SIMULATION CONTROL -->
     <section id="page-simulation" class="page-section">
       <div class="section-header">
-        <h2>Simulation Control & VAC V-BOT Live Center</h2>
-        <p>Launch live SUMO simulations with VAC V-BOT or baseline controllers.</p>
+        <h2>SUMO Simulation Control &amp; VAC V-BOT Live Center</h2>
+        <p>Launch live SUMO simulations with VAC V-BOT, Adaptive, Q-Learning, or Fixed-Time controllers and auto-sync to the 3D Twin.</p>
       </div>
 
       <div class="panel">
@@ -246,7 +336,7 @@
           <div class="form-group">
             <label for="sim-ctrl-select">Controller</label>
             <select id="sim-ctrl-select" class="form-control">
-              <option value="vac_vbot" selected>VAC V-BOT (Multi-Sensor & Dilemma Protection)</option>
+              <option value="vac_vbot" selected>VAC V-BOT (Multi-Sensor &amp; Dilemma Protection)</option>
               <option value="adaptive">Adaptive-Actuated (Rule-Based)</option>
               <option value="q_learning">Q-Learning (Trained Policy)</option>
               <option value="fixed_time">Fixed-Time (30s NS / 30s EW)</option>
@@ -295,7 +385,91 @@
       </div>
     </section>
 
-    <!-- PAGE 5: REINFORCEMENT LEARNING -->
+    <!-- PAGE 6: SERVER & API OPERATIONS HUB -->
+    <section id="page-server" class="page-section">
+      <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2>Server Operations, API Console &amp; Vision Hub</h2>
+          <p id="srv-last-check">Monitoring FastAPI backend, SUMO TraCI runtime, YOLOv8 pipeline, SQLite DB, and live API telemetry.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="refreshServerOverview()">🔄 Refresh Server Status</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-title">Backend Health</span>
+          <div class="kpi-value" id="srv-health-val" style="color:var(--accent-green);">--</div>
+          <span class="kpi-sub">FastAPI + Uvicorn</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">SUMO Runtime</span>
+          <div class="kpi-value" id="srv-sumo-val">--</div>
+          <span class="kpi-sub" id="srv-sim-state">STANDBY</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">YOLO Model</span>
+          <div class="kpi-value" id="srv-yolo-val">--</div>
+          <span class="kpi-sub" id="srv-vision-state">IDLE</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">SQLite Database</span>
+          <div class="kpi-value" id="srv-db-val">--</div>
+          <span class="kpi-sub">data/results/greenwave.db</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="panel-title">Integrated REST API Explorer</h3>
+          <div class="btn-group" style="flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/health')">GET /health</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/api/v1/system/overview')">GET /system/overview</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/api/v1/traffic/current')">GET /traffic/current</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/api/v1/signals')">GET /signals</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/api/v1/metrics')">GET /metrics</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectApiEndpoint('/api/v1/rl/status')">GET /rl/status</button>
+          </div>
+          <pre id="srv-api-inspector" class="api-console-pre">Click any endpoint button above to inspect live JSON response inside the unified dashboard.</pre>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Phase 1 Vision Pipeline Control (YOLOv8 Stream)</h3>
+          <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+            Control and preview the optional synthetic/camera YOLOv8 MJPEG pipeline directly from the command center:
+          </p>
+          <div class="btn-group" style="margin-bottom:14px;">
+            <button class="btn btn-primary btn-sm" onclick="startVision()">▶ Start Vision Stream</button>
+            <button class="btn btn-danger btn-sm" onclick="stopVision()">⏹ Stop Vision</button>
+          </div>
+          <div class="video-container" style="min-height:200px;">
+            <img id="vision-stream-img" alt="YOLO Vision Stream" style="display:none;" />
+            <span style="font-size:0.8rem; color:var(--text-muted);">Click "Start Vision Stream" to launch MJPEG preview</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Live Backend API Request Log</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Status</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="srv-api-log-tbody">
+              <tr><td colspan="5" style="text-align:center;">Waiting for API requests...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: REINFORCEMENT LEARNING -->
     <section id="page-rl" class="page-section">
       <div class="section-header">
         <h2>Reinforcement Learning Hub</h2>
@@ -342,11 +516,11 @@
       </div>
     </section>
 
-    <!-- PAGE 6: BENCHMARKS & COMPARISON -->
+    <!-- PAGE 8: BENCHMARKS & COMPARISON -->
     <section id="page-comparison" class="page-section">
       <div class="section-header">
         <h2>Comparative Performance Analysis</h2>
-        <p>Fair comparison of Fixed-Time, VAC V-BOT, and Q-Learning controllers across identical traffic scenarios.</p>
+        <p>Fair comparison of Fixed-Time, Adaptive/VAC V-BOT, and Q-Learning controllers across identical traffic scenarios.</p>
       </div>
 
       <div class="panel">
@@ -372,7 +546,7 @@
       </div>
     </section>
 
-    <!-- PAGE 7: EXPERIMENT LOGS -->
+    <!-- PAGE 9: EXPERIMENT LOGS -->
     <section id="page-experiments" class="page-section">
       <div class="section-header" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
@@ -408,6 +582,8 @@
 
   </main>
 
+  <script src="/static/js/store.js"></script>
+  <script src="/static/js/twin_bridge.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>

@@ -347,6 +347,19 @@
       .hud-left { width: 290px; }
       .hud-right { display: none; }
     }
+
+    /* Clean embedded mode when hosted inside the Unified Dashboard */
+    body.embedded-mode .hud-left,
+    body.embedded-mode .hud-bottom,
+    body.embedded-mode .hud-right,
+    body.embedded-mode .hud-brand-card {
+      display: none !important;
+    }
+    body.embedded-mode .hud-top {
+      justify-content: flex-end;
+      top: 12px;
+      right: 14px;
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -357,7 +370,7 @@
 
   <!-- Top HUD Header -->
   <div class="hud-top">
-    <div class="hud-card">
+    <div class="hud-card hud-brand-card">
       <div class="brand-title">
         🚦 GREENWAVE <span>3D DIGITAL TWIN</span>
       </div>
@@ -2329,12 +2342,110 @@
     }
 
     // -------------------------------------------------------------
-    // 10. FIXED-TIMESTEP PHYSICS LOOP + RENDER LOOP
+    // 10. FIXED-TIMESTEP PHYSICS LOOP + RENDER LOOP + PARENT BRIDGE
     // -------------------------------------------------------------
+    const isEmbeddedMode = new URLSearchParams(window.location.search).get("embedded") === "1";
+    if (isEmbeddedMode) {
+      document.body.classList.add("embedded-mode");
+    }
+
+    let linkBackendSignals = false;
+    let lastBackendPhase = null;
+
+    function publishStateToParent(fps) {
+      if (window.parent === window) return;
+      const arms = simCore.lastArmMetrics;
+      const totalQueue = arms.N.queueCount + arms.S.queueCount + arms.E.queueCount + arms.W.queueCount;
+      let activeWaitSum = 0.0;
+      for (let i = 0; i < simCore.vehicles.length; i++) {
+        activeWaitSum += simCore.vehicles[i].waitTime;
+      }
+      const totalVehCount = Math.max(1, simCore.totalPassed + simCore.vehicles.length);
+      const avgWait = (simCore.completedWaitSum + activeWaitSum) / totalVehCount;
+
+      window.parent.postMessage({
+        type: "GW_3D_STATE",
+        payload: {
+          mode: simCore.isVacMode ? "vac_vbot" : "fixed_time",
+          flowMode: simCore.flowMode,
+          phase: simCore.currentPhase,
+          phaseTimer: simCore.phaseTimer,
+          inAllRed: simCore.inAllRedClearance,
+          dzpActive: simCore.dilemmaActiveNow,
+          emergencyActive: simCore.emergencyActiveNow,
+          decisionReason: simCore.decisionReason,
+          urgNS: simCore.lastUrgencyNS,
+          urgEW: simCore.lastUrgencyEW,
+          passed: simCore.totalPassed,
+          avgWait: Number(avgWait.toFixed(2)),
+          queue: totalQueue,
+          dzpHolds: simCore.totalDzpHolds,
+          collisions: simCore.collisionsDetected,
+          laneChanges: simCore.laneChangesCount,
+          fps: Math.round(fps),
+          sensorsVisible: sensorsGroup.visible,
+          obbVisible: showOBBOverlays,
+          isNight: isNight,
+          linkBackendSignals: linkBackendSignals,
+          arms: arms
+        }
+      }, "*");
+    }
+
+    window.addEventListener("message", (event) => {
+      const msg = event.data;
+      if (!msg || msg.type !== "GW_3D_CMD") return;
+      const { action, payload } = msg;
+
+      if (action === "setController") {
+        const wantVac = payload !== "fixed_time";
+        if (simCore.isVacMode !== wantVac) toggleController();
+      } else if (action === "setFlowMode") {
+        if (["balanced", "unbalanced", "peak"].includes(payload)) {
+          simCore.flowMode = payload;
+          const btn = document.getElementById("btn-flow");
+          if (btn) {
+            btn.innerText = payload === "unbalanced" ? "⚖️ Flow: Unbalanced 80/20"
+                          : payload === "peak" ? "🔥 Flow: Peak Surge"
+                          : "🌊 Flow: Balanced (50/50)";
+          }
+        }
+      } else if (action === "spawnSurge") {
+        spawnTrafficSurge();
+      } else if (action === "dispatchAmbulance") {
+        dispatchAmbulance();
+      } else if (action === "toggleSensors") {
+        if (typeof payload === "boolean" && sensorsGroup.visible !== payload) toggleSensorVisuals();
+        else if (typeof payload !== "boolean") toggleSensorVisuals();
+      } else if (action === "toggleOBB") {
+        if (typeof payload === "boolean" && showOBBOverlays !== payload) toggleOBBVisuals();
+        else if (typeof payload !== "boolean") toggleOBBVisuals();
+      } else if (action === "toggleDayNight") {
+        if (typeof payload === "boolean" && isNight !== payload) toggleTimeOfDay();
+        else if (typeof payload !== "boolean") toggleTimeOfDay();
+      } else if (action === "reset") {
+        resetSimulation();
+      } else if (action === "setCamera") {
+        setCameraView(payload);
+      } else if (action === "setBackendLink") {
+        linkBackendSignals = Boolean(payload);
+        if (!linkBackendSignals) lastBackendPhase = null;
+      } else if (action === "syncBackendState" && linkBackendSignals && payload && payload.simulation_running) {
+        if (!simCore.inAllRedClearance && typeof payload.current_phase === "number") {
+          simCore.currentPhase = payload.current_phase;
+          simCore.phaseTimer = payload.phase_duration || 0;
+          simCore.decisionReason = `SUMO SYNC · ${payload.phase_name || "Live"}`;
+          lastBackendPhase = payload.current_phase;
+        }
+      }
+      publishStateToParent(smoothedFps);
+    });
+
     const clock = new THREE.Clock();
     const FIXED_SUBSTEP = 1.0 / 60.0;
     let physicsAccum = 0.0;
     let smoothedFps = 60.0;
+    let lastParentSyncAt = 0.0;
 
     function animate() {
       requestAnimationFrame(animate);
@@ -2360,6 +2471,11 @@
 
       syncVisualMeshes(dt, t);
       updateHUD(smoothedFps);
+
+      if (t - lastParentSyncAt >= 0.2) {
+        lastParentSyncAt = t;
+        publishStateToParent(smoothedFps);
+      }
 
       // Animated Radar Pulse Scan & Dilemma Glow
       s2Mat.opacity = 0.30 + Math.sin(t * 4.5) * 0.15;

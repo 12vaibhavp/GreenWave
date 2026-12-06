@@ -167,6 +167,9 @@ class SimulationService:
                 "total_waiting_time": 0.0,
                 "average_speed_mps": 0.0,
                 "throughput": 0,
+                "fuel_ml": 0.0,
+                "co2_g": 0.0,
+                "dilemma_protection_active": False,
                 "approaches": {
                     "North": {"approach_name": "North", "active_vehicles": 0, "queue_length": 0, "waiting_time_s": 0.0, "mean_speed_mps": 0.0, "density_level": "LOW", "normalized_density": 0.0},
                     "South": {"approach_name": "South", "active_vehicles": 0, "queue_length": 0, "waiting_time_s": 0.0, "mean_speed_mps": 0.0, "density_level": "LOW", "normalized_density": 0.0},
@@ -207,6 +210,9 @@ class SimulationService:
             "total_waiting_time": round(m.total_waiting_time, 2),
             "average_speed_mps": round(m.average_speed_mps, 2),
             "throughput": m.throughput,
+            "fuel_ml": round(getattr(m, "cumulative_fuel_ml", 0.0), 2),
+            "co2_g": round(getattr(m, "cumulative_co2_g", 0.0), 2),
+            "dilemma_protection_active": bool(getattr(self.controller, "dilemma_protection_active", False)),
             "approaches": app_dict,
             "active_controller": self.controller_name,
             "simulation_running": self.is_running
