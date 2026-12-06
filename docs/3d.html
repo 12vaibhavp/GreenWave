@@ -51,7 +51,7 @@
       box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.7);
     }
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       display: flex;
@@ -60,7 +60,7 @@
       color: #10b981;
     }
     .brand-title span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid #10b981;
@@ -94,8 +94,8 @@
     .badge-red {
       background: rgba(239, 68, 68, 0.25);
       border: 1px solid #ef4444;
-      color: #ef4444;
-      box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.35);
     }
     .pulse-dot {
       width: 8px;
@@ -114,7 +114,7 @@
     .alert-pill {
       display: none;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 8px 14px;
       border-radius: 8px;
       animation: alertBlink 0.85s infinite;
@@ -139,7 +139,7 @@
     /* Left Sensor Telemetry Panel */
     .hud-left {
       position: absolute;
-      top: 92px;
+      top: 90px;
       left: 20px;
       width: 348px;
       display: flex;
@@ -149,7 +149,7 @@
       pointer-events: none;
     }
     .panel-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -161,7 +161,7 @@
     }
     .telemetry-table {
       width: 100%;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       border-collapse: collapse;
     }
     .telemetry-table th {
@@ -190,7 +190,7 @@
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(51, 65, 85, 0.5);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
     }
     .urgency-row {
       display: flex;
@@ -229,7 +229,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(51, 65, 85, 0.5);
@@ -247,28 +247,27 @@
       flex-shrink: 0;
     }
 
-    /* Safety & Physics Diagnostics Strip */
-    .diag-grid {
+    /* Safety & Physics Diagnostics Grid */
+    .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      font-size: 0.72rem;
-      text-align: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
     }
-    .diag-cell {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(51, 65, 85, 0.5);
+    .metric-cell {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.45);
       border-radius: 8px;
-      padding: 6px 4px;
+      padding: 7px 9px;
     }
-    .diag-label {
+    .metric-label {
       color: #94a3b8;
       font-size: 0.62rem;
-      text-transform: uppercase;
+      font-weight: 700;
       letter-spacing: 0.3px;
     }
-    .diag-val {
-      font-size: 0.95rem;
+    .metric-val {
+      font-size: 1.08rem;
       font-weight: 800;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
@@ -277,7 +276,7 @@
     /* Bottom Control Bar */
     .hud-bottom {
       position: absolute;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -294,9 +293,9 @@
       backdrop-filter: blur(14px);
       border: 1px solid rgba(51, 65, 85, 0.65);
       color: #f1f5f9;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 10px;
       cursor: pointer;
       pointer-events: auto;
@@ -331,7 +330,7 @@
     .hud-right {
       position: absolute;
       right: 20px;
-      bottom: 20px;
+      bottom: 18px;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -340,7 +339,7 @@
     }
     .cam-btn {
       pointer-events: auto;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       padding: 8px 12px;
     }
 
@@ -362,8 +361,8 @@
       <div class="brand-title">
         🚦 GREENWAVE <span>3D DIGITAL TWIN</span>
       </div>
-      <div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">
-        IDM+ACC+PID Physics · Predictive OBB Avoidance · Spline Lane-Change · VAC V-BOT
+      <div style="font-size:0.72rem; color:#94a3b8; margin-top:4px;">
+        OBB/SAT Collision Guard · IDM+ACC+PID Physics · Spline Lane Control
       </div>
     </div>
 
@@ -381,7 +380,7 @@
     </div>
   </div>
 
-  <!-- Left Multi-Sensor Array Telemetry -->
+  <!-- Left Multi-Sensor Array & Physics Telemetry -->
   <div class="hud-left">
     <div class="hud-card">
       <div class="panel-title">
@@ -460,44 +459,32 @@
       </div>
     </div>
 
-    <!-- Live Performance Counters -->
-    <div class="hud-card" style="font-size:0.8rem; display:flex; justify-content:space-between;">
-      <div>
-        <div style="color:#94a3b8; font-size:0.66rem;">PASSED</div>
-        <div id="stat-served" style="font-size:1.15rem; font-weight:800; color:#10b981;">0</div>
-      </div>
-      <div>
-        <div style="color:#94a3b8; font-size:0.66rem;">QUEUE</div>
-        <div id="stat-queue" style="font-size:1.15rem; font-weight:800; color:#f59e0b;">0</div>
-      </div>
-      <div>
-        <div style="color:#94a3b8; font-size:0.66rem;">DZP HOLDS</div>
-        <div id="stat-holds" style="font-size:1.15rem; font-weight:800; color:#38bdf8;">0</div>
-      </div>
-      <div>
-        <div style="color:#94a3b8; font-size:0.66rem;">LANE CHG</div>
-        <div id="stat-lanes" style="font-size:1.15rem; font-weight:800; color:#a78bfa;">0</div>
-      </div>
-    </div>
-
-    <!-- OBB Safety & Engine Diagnostics -->
-    <div class="hud-card" style="padding: 10px 12px;">
-      <div class="diag-grid">
-        <div class="diag-cell">
-          <div class="diag-label">OBB Crashes</div>
-          <div id="diag-collisions" class="diag-val" style="color:#10b981;">0</div>
+    <!-- Live Performance & Safety Validation Counters -->
+    <div class="hud-card">
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-label">PASSED</div>
+          <div id="stat-served" class="metric-val" style="color:#10b981;">0</div>
         </div>
-        <div class="diag-cell">
-          <div class="diag-label">Active Veh</div>
-          <div id="diag-active" class="diag-val" style="color:#f8fafc;">0</div>
+        <div class="metric-cell">
+          <div class="metric-label">QUEUE</div>
+          <div id="stat-queue" class="metric-val" style="color:#f59e0b;">0</div>
         </div>
-        <div class="diag-cell">
-          <div class="diag-label">Min Gap</div>
-          <div id="diag-mingap" class="diag-val" style="color:#38bdf8;">--</div>
+        <div class="metric-cell">
+          <div class="metric-label">DZP HOLDS</div>
+          <div id="stat-holds" class="metric-val" style="color:#38bdf8;">0</div>
         </div>
-        <div class="diag-cell">
-          <div class="diag-label">FPS</div>
-          <div id="diag-fps" class="diag-val" style="color:#34d399;">60</div>
+        <div class="metric-cell">
+          <div class="metric-label">OBB COLLISIONS</div>
+          <div id="stat-collisions" class="metric-val" style="color:#10b981;">0</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">LANE CHANGES</div>
+          <div id="stat-lc" class="metric-val" style="color:#a78bfa;">0</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">RENDER FPS</div>
+          <div id="stat-fps" class="metric-val" style="color:#e2e8f0;">60</div>
         </div>
       </div>
     </div>
@@ -517,6 +504,9 @@
     <button class="btn" id="btn-sensors" onclick="toggleSensorVisuals()">
       📡 Sensors: ON
     </button>
+    <button class="btn" id="btn-obb" onclick="toggleOBBVisuals()">
+      🛡️ Safety OBB: OFF
+    </button>
     <button class="btn" id="btn-tod" onclick="toggleTimeOfDay()">
       🌃 Night Cyberpunk
     </button>
@@ -534,62 +524,897 @@
     <button class="btn cam-btn" onclick="setCameraView('east')">📡 East Radar POV</button>
   </div>
 
-  <script>
-    // =========================================================================
-    // GREENWAVE 3D — OPTIMIZED TRAFFIC PHYSICS & RENDERING ENGINE
-    // =========================================================================
+  <!-- =================================================================== -->
+  <!-- PART A: PURE PHYSICS, OBB/SAT COLLISION & COORDINATION ENGINE       -->
+  <!-- (Decoupled from Three.js so it can run deterministically & be tested)-->
+  <!-- =================================================================== -->
+  <script id="sim-physics-core">
+  (function(globalScope) {
+    "use strict";
 
-    const IS_HEADLESS = (typeof window === "undefined" || typeof document === "undefined" || !THREE.WebGLRenderer);
+    const SIM_CONSTANTS = {
+      ROAD_WIDTH: 16,
+      HALF_ROAD: 8,
+      LANE_OFFSETS: [2.2, 5.8],     // Inner lane (fast) & outer lane (curb)
+      ROAD_LENGTH: 340,
+      STOPLINE_DIST: 16.0,
+      DILEMMA_DIST: 50.0,
+      RADAR_DIST: 100.0,
+      JUNCTION_CLEAR_RADIUS: 13.5,  // Intersection box half-extent [-13.5, +13.5]
+      MIN_SAFETY_GAP: 2.6,          // Minimum bumper-to-bumper standstill gap (s0)
+      SAFE_TIME_HEADWAY: 1.35,      // IDM time headway T (seconds)
+      MAX_ACCEL: 3.4,               // m/s^2
+      COMFORT_DECEL: 4.5,           // m/s^2
+      EMERGENCY_DECEL: 8.8,         // m/s^2
+      LANE_CHANGE_DURATION: 1.55,   // Seconds for smooth cubic-Hermite lane change
+      PREDICTION_HORIZONS: [0.45, 0.95, 1.5],
+      MIN_GREEN: 10.0,
+      MAX_GREEN: 45.0,
+      YELLOW_TIME: 3.0,
+      MAX_ALL_RED_TIME: 3.5,
+      V_LIMIT: 13.89,
+      LAMBDA: 0.015,
+      BETA: 0.75,
+      W_S1: 4.0,
+      W_S2: 8.0,
+      W_S3: 2.5
+    };
+
+    const APPROACHES = ["N", "S", "E", "W"];
+
+    const VEHICLE_SPECS = {
+      sedan:     { width: 2.05, length: 4.4, maxSpeed: 13.2, accel: 3.4 },
+      suv:       { width: 2.15, length: 4.8, maxSpeed: 12.6, accel: 3.1 },
+      bus:       { width: 2.45, length: 8.2, maxSpeed: 10.4, accel: 2.3 },
+      ambulance: { width: 2.15, length: 5.6, maxSpeed: 16.5, accel: 4.6 }
+    };
+
+    // -------------------------------------------------------------
+    // 1. PID Speed Controller (smooth acceleration tracking)
+    // -------------------------------------------------------------
+    class PIDController {
+      constructor(kp = 2.4, ki = 0.25, kd = 0.35, maxIntegral = 4.0) {
+        this.kp = kp;
+        this.ki = ki;
+        this.kd = kd;
+        this.maxIntegral = maxIntegral;
+        this.integral = 0.0;
+        this.prevError = 0.0;
+      }
+
+      update(targetVal, currentVal, dt) {
+        if (dt <= 0) return 0;
+        const error = targetVal - currentVal;
+        // Conditional anti-windup: only integrate inside tight steady-state band
+        if (Math.abs(error) < 0.8) {
+          this.integral = Math.max(
+            -this.maxIntegral,
+            Math.min(this.maxIntegral, this.integral + error * dt)
+          );
+        } else {
+          this.integral *= 0.85;
+        }
+        const derivative = (error - this.prevError) / dt;
+        this.prevError = error;
+        return this.kp * error + this.ki * this.integral + this.kd * derivative;
+      }
+
+      reset() {
+        this.integral = 0.0;
+        this.prevError = 0.0;
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 2. 2D Oriented Bounding Box (OBB) & Separating Axis Theorem (SAT)
+    // -------------------------------------------------------------
+    const OBBCollisionSystem = {
+      buildOBB(x, z, yaw, width, length, padLat = 0.0, padLong = 0.0) {
+        const sinY = Math.sin(yaw);
+        const cosY = Math.cos(yaw);
+        return {
+          x: x,
+          z: z,
+          yaw: yaw,
+          hw: width * 0.5 + padLat,
+          hl: length * 0.5 + padLong,
+          // Local Right & Forward unit vectors in (x, z)
+          rx: cosY,
+          rz: -sinY,
+          fx: sinY,
+          fz: cosY
+        };
+      },
+
+      projectRadius(obb, ax, az) {
+        return (
+          obb.hw * Math.abs(obb.rx * ax + obb.rz * az) +
+          obb.hl * Math.abs(obb.fx * ax + obb.fz * az)
+        );
+      },
+
+      checkOBBOverlap(a, b) {
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+
+        // Broad-phase bounding circle reject
+        const maxR = Math.hypot(a.hw, a.hl) + Math.hypot(b.hw, b.hl);
+        if (dx * dx + dz * dz > maxR * maxR) return false;
+
+        // SAT 4 candidate separating axes
+        const axes = [
+          [a.rx, a.rz],
+          [a.fx, a.fz],
+          [b.rx, b.rz],
+          [b.fx, b.fz]
+        ];
+        for (let i = 0; i < 4; i++) {
+          const ax = axes[i][0];
+          const az = axes[i][1];
+          const centerDist = Math.abs(dx * ax + dz * az);
+          const projA = this.projectRadius(a, ax, az);
+          const projB = this.projectRadius(b, ax, az);
+          if (centerDist >= projA + projB - 1e-4) {
+            return false; // Separating axis found -> no overlap
+          }
+        }
+        return true;
+      },
+
+      // Predictive collision check over future horizon tau
+      predictCollision(veh, allVehicles, horizons = SIM_CONSTANTS.PREDICTION_HORIZONS) {
+        for (let hIdx = 0; hIdx < horizons.length; hIdx++) {
+          const tau = horizons[hIdx];
+          const pAx = veh.x + veh.vx * tau;
+          const pAz = veh.z + veh.vz * tau;
+          const obbA = this.buildOBB(pAx, pAz, veh.yaw, veh.width, veh.length, 0.2, 0.55);
+
+          for (let j = 0; j < allVehicles.length; j++) {
+            const other = allVehicles[j];
+            if (other.id === veh.id) continue;
+
+            // Quick radial cull
+            const distSq = (other.x - veh.x) * (other.x - veh.x) + (other.z - veh.z) * (other.z - veh.z);
+            if (distSq > 2600) continue; // > 51m apart
+
+            const pBx = other.x + other.vx * tau;
+            const pBz = other.z + other.vz * tau;
+            const obbB = this.buildOBB(pBx, pBz, other.yaw, other.width, other.length, 0.2, 0.55);
+
+            if (this.checkOBBOverlap(obbA, obbB)) {
+              return { collision: true, ttc: tau, other: other };
+            }
+          }
+        }
+        return { collision: false, ttc: Infinity, other: null };
+      }
+    };
+
+    // -------------------------------------------------------------
+    // 3. Sensor Weighting Engine (matches sumo/sensors/sensor_array.py)
+    // -------------------------------------------------------------
+    function computeSensorWeight(distance, speed) {
+      const decay = 1.0 / (1.0 + SIM_CONSTANTS.LAMBDA * distance);
+      const urgency = 1.0 + SIM_CONSTANTS.BETA * (Math.max(0.0, speed) / SIM_CONSTANTS.V_LIMIT);
+      return decay * urgency;
+    }
+
+    function evaluateApproachUrgency(arm) {
+      const x1 = computeSensorWeight(15.0, 0.0);
+      const s1Score = SIM_CONSTANTS.W_S1 * arm.s1Count;
+
+      const x2 = computeSensorWeight(50.0, arm.s2Speed);
+      const s2Score = SIM_CONSTANTS.W_S2 * (arm.s2Risk ? 2.0 : arm.s2Count);
+
+      const x3 = computeSensorWeight(100.0, arm.s3Speed);
+      const etaFactor = arm.s3Eta < 999 ? Math.max(0.0, 1.0 - (arm.s3Eta / 15.0)) : 0.0;
+      const s3Score = SIM_CONSTANTS.W_S3 * (arm.s3Count + 2.0 * etaFactor);
+
+      return (x1 * s1Score) + (x2 * s2Score) + (x3 * s3Score);
+    }
+
+    // -------------------------------------------------------------
+    // 4. Vehicle Agent with IDM + ACC + PID + Cubic Spline Lane Change
+    // -------------------------------------------------------------
+    let _nextVehId = 1;
+
+    class VehicleAgent {
+      constructor(approach, type, laneIdx, startDistance, colorIdx) {
+        this.id = _nextVehId++;
+        this.approach = approach;
+        this.type = type;
+        this.isEmergency = (type === "ambulance");
+        this.laneIdx = laneIdx;
+        this.targetLaneIdx = laneIdx;
+        this.colorIdx = colorIdx;
+
+        const spec = VEHICLE_SPECS[type] || VEHICLE_SPECS.sedan;
+        this.width = spec.width;
+        this.length = spec.length;
+        this.halfLen = spec.length * 0.5;
+        this.maxSpeed = spec.maxSpeed + (type === "ambulance" || type === "bus" ? 0 : (Math.random() - 0.5) * 1.4);
+        this.maxAccel = spec.accel;
+
+        this.distance = startDistance;
+        this.lateralOffset = SIM_CONSTANTS.LANE_OFFSETS[laneIdx];
+        this.speed = this.maxSpeed * 0.85;
+        this.accel = 0.0;
+
+        // Spline lane change state
+        this.isChangingLane = false;
+        this.laneChangeProgress = 0.0;
+        this.laneStartOffset = this.lateralOffset;
+        this.laneEndOffset = this.lateralOffset;
+        this.laneChangeDir = 0; // -1 inner, +1 outer
+
+        this.pid = new PIDController(2.2, 0.2, 0.3, 3.0);
+        this.isBraking = false;
+        this.hasCrossed = false;
+        this.predictiveAlert = false;
+
+        this.x = 0;
+        this.z = 0;
+        this.vx = 0;
+        this.vz = 0;
+        this.yaw = 0;
+
+        this.syncKinematics(0);
+      }
+
+      syncKinematics(lateralVel) {
+        const lat = this.lateralOffset;
+        const d = this.distance;
+        const v = this.speed;
+
+        if (this.approach === "N") {
+          this.x = -lat;
+          this.z = d;
+          this.vx = -lateralVel;
+          this.vz = -v;
+          this.yaw = Math.abs(v) > 0.05 || Math.abs(lateralVel) > 0.05
+            ? Math.atan2(this.vx, this.vz)
+            : Math.PI;
+        } else if (this.approach === "S") {
+          this.x = lat;
+          this.z = -d;
+          this.vx = lateralVel;
+          this.vz = v;
+          this.yaw = Math.abs(v) > 0.05 || Math.abs(lateralVel) > 0.05
+            ? Math.atan2(this.vx, this.vz)
+            : 0.0;
+        } else if (this.approach === "E") {
+          this.x = d;
+          this.z = lat;
+          this.vx = -v;
+          this.vz = lateralVel;
+          this.yaw = Math.abs(v) > 0.05 || Math.abs(lateralVel) > 0.05
+            ? Math.atan2(this.vx, this.vz)
+            : -Math.PI * 0.5;
+        } else {
+          this.x = -d;
+          this.z = -lat;
+          this.vx = v;
+          this.vz = -lateralVel;
+          this.yaw = Math.abs(v) > 0.05 || Math.abs(lateralVel) > 0.05
+            ? Math.atan2(this.vx, this.vz)
+            : Math.PI * 0.5;
+        }
+      }
+
+      getOBB(padLat = 0.0, padLong = 0.0) {
+        return OBBCollisionSystem.buildOBB(this.x, this.z, this.yaw, this.width, this.length, padLat, padLong);
+      }
+
+      // Compute Intelligent Driver Model (IDM) acceleration against a lead target
+      computeIDMAccel(gapMeters, leadSpeed) {
+        const s = Math.max(0.15, gapMeters);
+        const v = this.speed;
+        const dv = v - leadSpeed; // positive when closing in
+        const s0 = SIM_CONSTANTS.MIN_SAFETY_GAP;
+        const T = this.isEmergency ? 1.0 : SIM_CONSTANTS.SAFE_TIME_HEADWAY;
+        const aMax = this.maxAccel;
+        const b = SIM_CONSTANTS.COMFORT_DECEL;
+
+        const freeTerm = 1.0 - Math.pow(v / Math.max(0.5, this.maxSpeed), 4);
+        const desiredGap = s0 + Math.max(0.0, v * T + (v * dv) / (2.0 * Math.sqrt(aMax * b)));
+        const interactTerm = Math.pow(desiredGap / s, 2);
+        return aMax * (freeTerm - interactTerm);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 5. Complete Traffic Coordinator & Simulation Engine
+    // -------------------------------------------------------------
+    class TrafficSimulationCore {
+      constructor() {
+        this.vehicles = [];
+        this.currentPhase = 0; // 0: NS Green, 1: NS Yellow, 2: EW Green, 3: EW Yellow
+        this.phaseTimer = 0.0;
+        this.allRedTimer = 0.0;
+        this.inAllRedClearance = false;
+        this.nextPhaseAfterAllRed = 2;
+
+        this.isVacMode = true;
+        this.spawnTimer = 0.0;
+        this.simTime = 0.0;
+
+        this.totalPassed = 0;
+        this.totalDzpHolds = 0;
+        this.wasDilemmaActive = false;
+        this.dilemmaActiveNow = false;
+        this.emergencyActiveNow = false;
+        this.laneChangesCount = 0;
+        this.collisionsDetected = 0;
+
+        this.lastUrgencyNS = 0.0;
+        this.lastUrgencyEW = 0.0;
+        this.lastArmMetrics = {
+          N: this.emptyArm(), S: this.emptyArm(), E: this.emptyArm(), W: this.emptyArm()
+        };
+
+        this.reset(10);
+      }
+
+      emptyArm() {
+        return {
+          s1Count: 0, s2Count: 0, s3Count: 0,
+          s2Speed: 0, s3Speed: 0, s3Eta: 999,
+          s2Risk: false, queueCount: 0, hasEmergency: false
+        };
+      }
+
+      reset(initialVehicles = 8) {
+        this.vehicles = [];
+        this.currentPhase = 0;
+        this.phaseTimer = 0.0;
+        this.allRedTimer = 0.0;
+        this.inAllRedClearance = false;
+        this.totalPassed = 0;
+        this.totalDzpHolds = 0;
+        this.wasDilemmaActive = false;
+        this.dilemmaActiveNow = false;
+        this.emergencyActiveNow = false;
+        this.laneChangesCount = 0;
+        this.collisionsDetected = 0;
+        this.spawnTimer = 0.0;
+        this.simTime = 0.0;
+
+        for (let i = 0; i < initialVehicles; i++) {
+          this.spawnVehicle();
+        }
+      }
+
+      // Safe spawn: never spawns overlapping an existing vehicle
+      spawnVehicle(forceApproach = null, forceType = null, forceLane = null) {
+        const approach = forceApproach || APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
+        const laneIdx = forceLane !== null ? forceLane : (Math.random() < 0.5 ? 0 : 1);
+
+        let type = forceType;
+        if (!type) {
+          const r = Math.random();
+          type = r < 0.12 ? "bus" : r < 0.40 ? "suv" : "sedan";
+        }
+        const spec = VEHICLE_SPECS[type];
+        const minSpawnClearance = spec.length + 7.5;
+        let spawnDist = 154.0 + Math.random() * 14.0;
+
+        // Collect vehicles on this approach & lane (or changing into it)
+        const sameLane = this.vehicles.filter(
+          v => v.approach === approach && (v.laneIdx === laneIdx || v.targetLaneIdx === laneIdx)
+        );
+        // Find furthest upstream vehicle
+        for (let i = 0; i < sameLane.length; i++) {
+          const other = sameLane[i];
+          const requiredDist = other.distance + other.halfLen + spec.length * 0.5 + SIM_CONSTANTS.MIN_SAFETY_GAP + 4.0;
+          if (other.distance > spawnDist - minSpawnClearance) {
+            spawnDist = Math.max(spawnDist, requiredDist);
+          }
+        }
+
+        // Prevent unbounded off-road spawn stacking (> 210m)
+        if (spawnDist > 210.0) {
+          return null;
+        }
+
+        const colorIdx = Math.floor(Math.random() * 8);
+        const veh = new VehicleAgent(approach, type, laneIdx, spawnDist, colorIdx);
+
+        // Final OBB spawn check before insertion
+        const spawnOBB = veh.getOBB(0.2, 1.5);
+        for (let i = 0; i < this.vehicles.length; i++) {
+          if (OBBCollisionSystem.checkOBBOverlap(spawnOBB, this.vehicles[i].getOBB(0.2, 1.5))) {
+            return null;
+          }
+        }
+
+        this.vehicles.push(veh);
+        return veh;
+      }
+
+      isIntersectionBoxOccupiedBy(axis) {
+        const r = SIM_CONSTANTS.JUNCTION_CLEAR_RADIUS;
+        for (let i = 0; i < this.vehicles.length; i++) {
+          const v = this.vehicles[i];
+          const isNSVeh = (v.approach === "N" || v.approach === "S");
+          if ((axis === "NS" && !isNSVeh) || (axis === "EW" && isNSVeh)) continue;
+          if (Math.abs(v.x) <= r && Math.abs(v.z) <= r) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      isAnyCrossAxisInJunction(myApproach) {
+        const myIsNS = (myApproach === "N" || myApproach === "S");
+        const r = SIM_CONSTANTS.JUNCTION_CLEAR_RADIUS;
+        for (let i = 0; i < this.vehicles.length; i++) {
+          const v = this.vehicles[i];
+          const otherIsNS = (v.approach === "N" || v.approach === "S");
+          if (otherIsNS === myIsNS) continue;
+          if (Math.abs(v.x) <= r && Math.abs(v.z) <= r) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      getArmMetrics(app) {
+        let s1 = 0, s2 = 0, s3 = 0, s2Spd = 0, s3Spd = 0, queue = 0;
+        let s2Risk = false, hasEmergency = false;
+
+        for (let i = 0; i < this.vehicles.length; i++) {
+          const v = this.vehicles[i];
+          if (v.approach === app && v.distance > 0) {
+            if (v.isEmergency && v.distance <= 125.0) hasEmergency = true;
+            if (v.distance <= SIM_CONSTANTS.STOPLINE_DIST + 8.0) {
+              s1++;
+              if (v.speed < 1.2) queue++;
+            }
+            if (v.distance >= 38.0 && v.distance <= 62.0) {
+              s2++;
+              s2Spd = Math.max(s2Spd, v.speed);
+              if (v.speed >= 7.0) s2Risk = true;
+            }
+            if (v.distance >= 70.0 && v.distance <= 118.0) {
+              s3++;
+              s3Spd = Math.max(s3Spd, v.speed);
+            }
+          }
+        }
+        const s3Eta = (s3 > 0 && s3Spd > 1.0) ? (100.0 / s3Spd) : 999.0;
+        return {
+          s1Count: s1, s2Count: s2, s3Count: s3,
+          s2Speed: s2Spd, s3Speed: s3Spd, s3Eta: s3Eta,
+          s2Risk: s2Risk, queueCount: queue, hasEmergency: hasEmergency
+        };
+      }
+
+      evaluateSignals(dt) {
+        const n = this.getArmMetrics("N");
+        const s = this.getArmMetrics("S");
+        const e = this.getArmMetrics("E");
+        const w = this.getArmMetrics("W");
+        this.lastArmMetrics = { N: n, S: s, E: e, W: w };
+
+        this.lastUrgencyNS = evaluateApproachUrgency(n) + evaluateApproachUrgency(s);
+        this.lastUrgencyEW = evaluateApproachUrgency(e) + evaluateApproachUrgency(w);
+
+        // Handle All-Red Safety Clearance between phases
+        if (this.inAllRedClearance) {
+          this.allRedTimer += dt;
+          const prevAxis = (this.nextPhaseAfterAllRed === 2) ? "NS" : "EW";
+          if (!this.isIntersectionBoxOccupiedBy(prevAxis) || this.allRedTimer >= SIM_CONSTANTS.MAX_ALL_RED_TIME) {
+            this.inAllRedClearance = false;
+            this.allRedTimer = 0.0;
+            this.currentPhase = this.nextPhaseAfterAllRed;
+            this.phaseTimer = 0.0;
+          }
+          return;
+        }
+
+        this.phaseTimer += dt;
+        const isNS = (this.currentPhase === 0 || this.currentPhase === 1);
+        const isYellow = (this.currentPhase === 1 || this.currentPhase === 3);
+
+        if (isYellow) {
+          this.dilemmaActiveNow = false;
+          this.wasDilemmaActive = false;
+          if (this.phaseTimer >= SIM_CONSTANTS.YELLOW_TIME) {
+            const targetGreen = (this.currentPhase + 1) % 4;
+            const clearingAxis = isNS ? "NS" : "EW";
+            if (this.isIntersectionBoxOccupiedBy(clearingAxis)) {
+              // Hold All-Red until intersection physically clears!
+              this.inAllRedClearance = true;
+              this.allRedTimer = 0.0;
+              this.nextPhaseAfterAllRed = targetGreen;
+            } else {
+              this.currentPhase = targetGreen;
+              this.phaseTimer = 0.0;
+            }
+          }
+          return;
+        }
+
+        if (!this.isVacMode) {
+          this.dilemmaActiveNow = false;
+          this.emergencyActiveNow = false;
+          if (this.phaseTimer >= 28.0) {
+            this.currentPhase = (this.currentPhase + 1) % 4;
+            this.phaseTimer = 0.0;
+          }
+          return;
+        }
+
+        // 1. Emergency Vehicle Preemption
+        const nsEmergency = n.hasEmergency || s.hasEmergency;
+        const ewEmergency = e.hasEmergency || w.hasEmergency;
+
+        if (nsEmergency || ewEmergency) {
+          this.emergencyActiveNow = true;
+          if (nsEmergency && !isNS && this.phaseTimer >= 4.0) {
+            this.currentPhase = 3; // EW Yellow -> NS Green
+            this.phaseTimer = 0.0;
+            return;
+          }
+          if (ewEmergency && isNS && this.phaseTimer >= 4.0) {
+            this.currentPhase = 1; // NS Yellow -> EW Green
+            this.phaseTimer = 0.0;
+            return;
+          }
+          if ((nsEmergency && isNS) || (ewEmergency && !isNS)) {
+            return; // Hold green corridor for ambulance
+          }
+        } else {
+          this.emergencyActiveNow = false;
+        }
+
+        // 2. Dilemma Zone Protection (DZP)
+        const activeStats = isNS ? [n, s] : [e, w];
+        const dilemmaDetected = activeStats.some(arm => arm.s2Risk && this.phaseTimer < SIM_CONSTANTS.MAX_GREEN);
+
+        if (dilemmaDetected) {
+          this.dilemmaActiveNow = true;
+          if (!this.wasDilemmaActive) {
+            this.totalDzpHolds++;
+          }
+          this.wasDilemmaActive = true;
+          return;
+        } else {
+          this.dilemmaActiveNow = false;
+          this.wasDilemmaActive = false;
+        }
+
+        // 3. Min / Max Green Safety Bounds
+        if (this.phaseTimer < SIM_CONSTANTS.MIN_GREEN) return;
+        if (this.phaseTimer >= SIM_CONSTANTS.MAX_GREEN) {
+          this.currentPhase = (this.currentPhase + 1) % 4;
+          this.phaseTimer = 0.0;
+          return;
+        }
+
+        // 4. Urgency Switching f(R,G,R,G) = g(sum x_i * S_i)
+        const activeUrg = isNS ? this.lastUrgencyNS : this.lastUrgencyEW;
+        const oppUrg = isNS ? this.lastUrgencyEW : this.lastUrgencyNS;
+        if ((oppUrg - activeUrg) >= 4.0 || (activeUrg < 0.5 && oppUrg > 1.5)) {
+          this.currentPhase = (this.currentPhase + 1) % 4;
+          this.phaseTimer = 0.0;
+        }
+      }
+
+      // Check safe lane-change gap & predictive OBB clearance
+      tryStartLaneChange(veh, carAhead) {
+        if (veh.isChangingLane || !carAhead) return false;
+        // Do not change lanes right before or inside intersection
+        if (veh.distance < SIM_CONSTANTS.STOPLINE_DIST + 16.0 && veh.distance > -22.0) return false;
+        if (veh.distance > 142.0) return false;
+
+        // Only consider lane change if impeded by slower lead vehicle
+        const gap = (veh.distance - veh.halfLen) - (carAhead.distance + carAhead.halfLen);
+        const impeded = (carAhead.speed < veh.maxSpeed * 0.84 && gap < 28.0) ||
+                        (veh.isEmergency && gap < 32.0 && carAhead.speed < veh.maxSpeed * 0.9);
+        if (!impeded) return false;
+
+        const targetLane = veh.laneIdx === 0 ? 1 : 0;
+
+        // Check all vehicles currently occupying or merging into targetLane
+        for (let i = 0; i < this.vehicles.length; i++) {
+          const other = this.vehicles[i];
+          if (other.id === veh.id || other.approach !== veh.approach) continue;
+          if (other.laneIdx !== targetLane && other.targetLaneIdx !== targetLane) continue;
+
+          const minSafe = veh.halfLen + other.halfLen + SIM_CONSTANTS.MIN_SAFETY_GAP + 3.0;
+          if (other.distance <= veh.distance) {
+            // Vehicle ahead in target lane
+            const fwdGap = (veh.distance - veh.halfLen) - (other.distance + other.halfLen);
+            if (fwdGap < minSafe + 9.0) return false;
+            if (other.speed < carAhead.speed + 0.8 && !veh.isEmergency) return false; // Target lane isn't faster
+          } else {
+            // Vehicle behind in target lane: check gap + rear closing TTC
+            const rearGap = (other.distance - other.halfLen) - (veh.distance + veh.halfLen);
+            if (rearGap < minSafe + 7.5) return false;
+            const closingRate = other.speed - veh.speed;
+            if (closingRate > 0.5 && (rearGap / closingRate) < 2.2) return false;
+          }
+        }
+
+        // Initiate smooth cubic Hermite lane change
+        veh.isChangingLane = true;
+        veh.laneChangeProgress = 0.0;
+        veh.laneStartOffset = veh.lateralOffset;
+        veh.laneEndOffset = SIM_CONSTANTS.LANE_OFFSETS[targetLane];
+        veh.laneChangeDir = targetLane > veh.laneIdx ? 1 : -1;
+        veh.targetLaneIdx = targetLane;
+        this.laneChangesCount++;
+        return true;
+      }
+
+      getAxisSignal(approach) {
+        if (this.inAllRedClearance) return "red";
+        const isNS = (this.currentPhase === 0 || this.currentPhase === 1);
+        const isYellow = (this.currentPhase === 1 || this.currentPhase === 3);
+        if (approach === "N" || approach === "S") {
+          return isNS ? (isYellow ? "yellow" : "green") : "red";
+        }
+        return !isNS ? (isYellow ? "yellow" : "green") : "red";
+      }
+
+      step(dt, autoSpawnRate = 1.65) {
+        const clampedDt = Math.min(dt, 0.05);
+        this.simTime += clampedDt;
+
+        if (autoSpawnRate > 0) {
+          this.spawnTimer += clampedDt;
+          if (this.spawnTimer >= autoSpawnRate) {
+            this.spawnVehicle();
+            this.spawnTimer = 0.0;
+          }
+        }
+
+        this.evaluateSignals(clampedDt);
+
+        // Process vehicles front-to-back per approach & lane so upstream cars always read updated downstream state!
+        for (let aIdx = 0; aIdx < APPROACHES.length; aIdx++) {
+          const app = APPROACHES[aIdx];
+          const sig = this.getAxisSignal(app);
+          const crossBlocked = this.isAnyCrossAxisInJunction(app);
+
+          for (let lane = 0; lane < 2; lane++) {
+            const laneCars = this.vehicles
+              .filter(v => v.approach === app && (v.laneIdx === lane || v.targetLaneIdx === lane))
+              .sort((a, b) => a.distance - b.distance);
+
+            for (let i = 0; i < laneCars.length; i++) {
+              const v = laneCars[i];
+              // Avoid double-updating a vehicle mid-lane-change (update only under its primary laneIdx)
+              if (v.laneIdx !== lane) continue;
+
+              // Find nearest physical lead vehicle ahead in same lane (and target lane if merging)
+              let carAhead = null;
+              for (let k = i - 1; k >= 0; k--) {
+                const candidate = laneCars[k];
+                if (candidate.distance < v.distance) {
+                  carAhead = candidate;
+                  break;
+                }
+              }
+              if (v.isChangingLane) {
+                for (let m = 0; m < this.vehicles.length; m++) {
+                  const other = this.vehicles[m];
+                  if (other.id === v.id || other.approach !== app) continue;
+                  if (other.laneIdx !== v.targetLaneIdx && other.targetLaneIdx !== v.targetLaneIdx) continue;
+                  if (other.distance < v.distance && (!carAhead || other.distance > carAhead.distance)) {
+                    carAhead = other;
+                  }
+                }
+              }
+
+              // Check opportunity for safe spline lane change
+              if (carAhead && !v.isChangingLane) {
+                this.tryStartLaneChange(v, carAhead);
+              }
+
+              // 1. Compute IDM Acceleration for lead vehicle
+              let idmAccel = v.computeIDMAccel(999.0, v.maxSpeed);
+              if (carAhead) {
+                const gap = (v.distance - v.halfLen) - (carAhead.distance + carAhead.halfLen);
+                idmAccel = Math.min(idmAccel, v.computeIDMAccel(gap, carAhead.speed));
+              }
+
+              // 2. Traffic Light & Cross-Junction Guard at Stopline
+              const distToStop = (v.distance - v.halfLen) - SIM_CONSTANTS.STOPLINE_DIST;
+              const mustHoldAtStopline = (distToStop > -0.25) && (
+                (sig === "red" || sig === "yellow") ||
+                (crossBlocked && distToStop < 12.0)
+              );
+
+              if (mustHoldAtStopline) {
+                // Smooth IDM stopping ahead of stopline (with 0.6m margin)
+                const stopGap = Math.max(0.05, distToStop - 0.6);
+                // Yellow dilemma physics: if very close (< 4m) and fast, safely clear instead of impossible stop
+                const stoppingDistMin = (v.speed * v.speed) / (2.0 * SIM_CONSTANTS.EMERGENCY_DECEL);
+                if (!(sig === "yellow" && distToStop < stoppingDistMin * 0.75 && !crossBlocked)) {
+                  idmAccel = Math.min(idmAccel, v.computeIDMAccel(stopGap, 0.0));
+                }
+              }
+
+              // 3. Predictive OBB/TTC Collision Avoidance Check
+              const pred = OBBCollisionSystem.predictCollision(v, this.vehicles);
+              v.predictiveAlert = pred.collision;
+              if (pred.collision) {
+                // Check if the predicted collision vehicle is ahead in our path
+                const brkFactor = Math.max(0.0, (pred.ttc - 0.35) / 1.15);
+                const safeTargetSpeed = Math.min(v.speed * brkFactor, pred.other.speed * 0.8);
+                const pidBrake = v.pid.update(safeTargetSpeed, v.speed, clampedDt);
+                idmAccel = Math.min(idmAccel, pidBrake, -SIM_CONSTANTS.COMFORT_DECEL);
+              }
+
+              // 4. Desired speed via IDM + PID smooth tracking
+              const desiredSpeed = Math.max(0.0, Math.min(v.maxSpeed, v.speed + idmAccel * clampedDt));
+              const pidAccel = v.pid.update(desiredSpeed, v.speed, clampedDt);
+              const appliedAccel = Math.max(-SIM_CONSTANTS.EMERGENCY_DECEL, Math.min(v.maxAccel, (idmAccel * 0.65 + pidAccel * 0.35)));
+
+              v.accel = appliedAccel;
+              v.speed = Math.max(0.0, Math.min(v.maxSpeed, v.speed + appliedAccel * clampedDt));
+              v.isBraking = (appliedAccel < -0.55) || (v.speed < 0.3 && mustHoldAtStopline);
+
+              // Advance longitudinal distance
+              let nextDist = v.distance - v.speed * clampedDt;
+
+              // 5. Hard Non-Penetration Safety Constraint (guarantees zero overlap!)
+              if (carAhead) {
+                const minAllowedDist = carAhead.distance + carAhead.halfLen + v.halfLen + SIM_CONSTANTS.MIN_SAFETY_GAP;
+                if (nextDist < minAllowedDist) {
+                  nextDist = minAllowedDist;
+                  v.speed = Math.min(v.speed, carAhead.speed);
+                  v.isBraking = true;
+                }
+              }
+              if (mustHoldAtStopline && (v.distance - v.halfLen >= SIM_CONSTANTS.STOPLINE_DIST)) {
+                const minStopDist = SIM_CONSTANTS.STOPLINE_DIST + v.halfLen + 0.35;
+                if (nextDist < minStopDist) {
+                  nextDist = minStopDist;
+                  v.speed = 0.0;
+                  v.isBraking = true;
+                }
+              }
+
+              v.distance = nextDist;
+
+              // 6. Cubic Hermite Spline Lateral Interpolation for Lane Change
+              let lateralVel = 0.0;
+              if (v.isChangingLane) {
+                v.laneChangeProgress += clampedDt / SIM_CONSTANTS.LANE_CHANGE_DURATION;
+                if (v.laneChangeProgress >= 1.0) {
+                  v.laneChangeProgress = 1.0;
+                  v.lateralOffset = v.laneEndOffset;
+                  v.laneIdx = v.targetLaneIdx;
+                  v.isChangingLane = false;
+                  v.laneChangeDir = 0;
+                } else {
+                  const u = v.laneChangeProgress;
+                  const h = 3 * u * u - 2 * u * u * u;
+                  const dh_dt = (6 * u * (1 - u)) / SIM_CONSTANTS.LANE_CHANGE_DURATION;
+                  const deltaLat = v.laneEndOffset - v.laneStartOffset;
+                  v.lateralOffset = v.laneStartOffset + deltaLat * h;
+                  lateralVel = deltaLat * dh_dt;
+                }
+              }
+
+              v.syncKinematics(lateralVel);
+
+              if (v.distance < -16.0 && !v.hasCrossed) {
+                v.hasCrossed = true;
+                this.totalPassed++;
+              }
+            }
+          }
+        }
+
+        // Remove fully departed vehicles
+        for (let i = this.vehicles.length - 1; i >= 0; i--) {
+          if (this.vehicles[i].distance < -160.0) {
+            const removed = this.vehicles.splice(i, 1)[0];
+            if (removed.onDestroy) removed.onDestroy();
+          }
+        }
+
+        // Verify live frame OBB zero-overlap invariant
+        const frameCollisions = this.countCurrentCollisions();
+        if (frameCollisions > 0) {
+          this.collisionsDetected += frameCollisions;
+        }
+        return frameCollisions;
+      }
+
+      countCurrentCollisions() {
+        let count = 0;
+        const n = this.vehicles.length;
+        for (let i = 0; i < n; i++) {
+          const obbA = this.vehicles[i].getOBB(0.0, 0.0);
+          for (let j = i + 1; j < n; j++) {
+            const obbB = this.vehicles[j].getOBB(0.0, 0.0);
+            if (OBBCollisionSystem.checkOBBOverlap(obbA, obbB)) {
+              count++;
+            }
+          }
+        }
+        return count;
+      }
+    }
+
+    globalScope.GreenWavePhysics = {
+      SIM_CONSTANTS: SIM_CONSTANTS,
+      APPROACHES: APPROACHES,
+      VEHICLE_SPECS: VEHICLE_SPECS,
+      PIDController: PIDController,
+      OBBCollisionSystem: OBBCollisionSystem,
+      VehicleAgent: VehicleAgent,
+      TrafficSimulationCore: TrafficSimulationCore,
+      computeSensorWeight: computeSensorWeight,
+      evaluateApproachUrgency: evaluateApproachUrgency
+    };
+  })(typeof window !== "undefined" ? window : globalThis);
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- PART B: THREE.JS 3D RENDERING, POOLED ASSETS & HUD BRIDGE           -->
+  <!-- =================================================================== -->
+  <script>
+    const {
+      SIM_CONSTANTS,
+      APPROACHES,
+      OBBCollisionSystem,
+      TrafficSimulationCore
+    } = window.GreenWavePhysics;
+
+    const ROAD_WIDTH = SIM_CONSTANTS.ROAD_WIDTH;
+    const HALF_ROAD = SIM_CONSTANTS.HALF_ROAD;
+    const ROAD_LENGTH = SIM_CONSTANTS.ROAD_LENGTH;
+    const STOPLINE_DIST = SIM_CONSTANTS.STOPLINE_DIST;
+    const DILEMMA_DIST = SIM_CONSTANTS.DILEMMA_DIST;
+    const RADAR_DIST = SIM_CONSTANTS.RADAR_DIST;
 
     // -------------------------------------------------------------
     // 1. SCENE, CAMERA, RENDERER & SMOOTH CAMERA FLIGHT
     // -------------------------------------------------------------
+    const container = document.getElementById("canvas-container");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
     scene.fog = new THREE.FogExp2(0x070b14, 0.0026);
 
-    const viewWidth = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 1280;
-    const viewHeight = (typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : 720;
-    const camera = new THREE.PerspectiveCamera(46, viewWidth / viewHeight, 0.1, 1000);
-    camera.position.set(114, 88, 124);
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(118, 92, 128);
 
-    let renderer = null;
-    let controls = null;
-    if (!IS_HEADLESS && document.getElementById("canvas-container")) {
-      const container = document.getElementById("canvas-container");
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-      renderer.setSize(viewWidth, viewHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      container.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
 
-      controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.06;
-      controls.maxPolarAngle = Math.PI / 2 - 0.04;
-      controls.minDistance = 22;
-      controls.maxDistance = 360;
-      controls.target.set(0, 0, 0);
-    }
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.minDistance = 22;
+    controls.maxDistance = 360;
+    controls.target.set(0, 0, 0);
 
     let camFlyTargetPos = null;
     let camFlyTargetLook = null;
-    if (controls) {
-      controls.addEventListener("start", () => {
-        camFlyTargetPos = null;
-        camFlyTargetLook = null;
-      });
-    }
+    controls.addEventListener("start", () => {
+      camFlyTargetPos = null;
+      camFlyTargetLook = null;
+    });
 
     // -------------------------------------------------------------
-    // 2. LIGHTING (Night Cyberpunk & Daylight City)
+    // 2. LIGHTING (Hemisphere Bounce + Directional Key + Rim Light)
     // -------------------------------------------------------------
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.58);
-    scene.add(ambientLight);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.55);
+    scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xe0f2fe, 0.92);
-    dirLight.position.set(120, 170, 95);
+    const dirLight = new THREE.DirectionalLight(0xf0f9ff, 0.95);
+    dirLight.position.set(120, 175, 95);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
     dirLight.shadow.mapSize.height = 2048;
@@ -597,73 +1422,41 @@
     dirLight.shadow.camera.right = 150;
     dirLight.shadow.camera.top = 150;
     dirLight.shadow.camera.bottom = -150;
+    dirLight.shadow.bias = -0.0004;
     scene.add(dirLight);
 
-    const rimLight = new THREE.DirectionalLight(0x0ea5e9, 0.4);
+    const rimLight = new THREE.DirectionalLight(0x0ea5e9, 0.35);
     rimLight.position.set(-110, 65, -110);
     scene.add(rimLight);
 
     // -------------------------------------------------------------
-    // 3. PROCEDURAL TEXTURES & ROAD / CITY ENVIRONMENT
+    // 3. PROCEDURAL ASPHALT TEXTURE & CITYSCAPE
     // -------------------------------------------------------------
-    const ROAD_WIDTH = 16;          // 4 lanes total (2 inbound, 2 outbound)
-    const HALF_ROAD = ROAD_WIDTH / 2; // 8m
-    const LANE_OFFSETS = [2.2, 5.8]; // Inner & outer lane centers
-    const ROAD_LENGTH = 340;
-    const STOPLINE_DIST = 16;
-    const DILEMMA_DIST = 50;
-    const RADAR_DIST = 100;
-    const JUNCTION_CLEAR_BOUND = 12.5; // Half-size of intersection conflict box
-
     function createAsphaltTexture() {
-      if (typeof document === "undefined") return null;
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return null;
-
-      ctx.fillStyle = "#1d2536";
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#1c2434";
       ctx.fillRect(0, 0, 256, 256);
-
-      // Subtle deterministic asphalt aggregate noise
-      let seed = 1337;
-      const rand = () => {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
-      };
       for (let i = 0; i < 4200; i++) {
-        const x = Math.floor(rand() * 256);
-        const y = Math.floor(rand() * 256);
-        const shade = rand() > 0.5 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.08)";
-        ctx.fillStyle = shade;
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        const v = 22 + Math.floor(Math.random() * 24);
+        ctx.fillStyle = `rgb(${v},${v + 6},${v + 16})`;
         ctx.fillRect(x, y, 2, 2);
       }
-      const tex = new THREE.CanvasTexture(canvas);
+      const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(4, 32);
+      tex.repeat.set(3, 36);
       return tex;
     }
 
-    function createHeadlightPoolTexture() {
-      if (typeof document === "undefined") return null;
-      const canvas = document.createElement("canvas");
-      canvas.width = 128;
-      canvas.height = 128;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return null;
-      const grad = ctx.createRadialGradient(64, 110, 4, 64, 60, 60);
-      grad.addColorStop(0, "rgba(224, 242, 254, 0.45)");
-      grad.addColorStop(0.5, "rgba(186, 230, 253, 0.16)");
-      grad.addColorStop(1, "rgba(186, 230, 253, 0.0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 128, 128);
-      return new THREE.CanvasTexture(canvas);
-    }
-
-    const asphaltTex = createAsphaltTexture();
-    const headlightTex = createHeadlightPoolTexture();
+    const asphaltTexNS = createAsphaltTexture();
+    const asphaltTexEW = asphaltTexNS.clone();
+    asphaltTexEW.repeat.set(36, 3);
+    asphaltTexEW.needsUpdate = true;
 
     const groundMat = new THREE.MeshStandardMaterial({ color: 0x050914, roughness: 0.95 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(750, 750), groundMat);
@@ -672,45 +1465,33 @@
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const asphaltMatNS = new THREE.MeshStandardMaterial({
-      color: 0x222b3d,
-      map: asphaltTex,
-      roughness: 0.78
-    });
-    const asphaltMatEW = new THREE.MeshStandardMaterial({
-      color: 0x222b3d,
-      map: asphaltTex,
-      roughness: 0.78
-    });
-
-    const roadNS = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_WIDTH, ROAD_LENGTH), asphaltMatNS);
+    const roadNS = new THREE.Mesh(
+      new THREE.PlaneGeometry(ROAD_WIDTH, ROAD_LENGTH),
+      new THREE.MeshStandardMaterial({ map: asphaltTexNS, roughness: 0.82 })
+    );
     roadNS.rotation.x = -Math.PI / 2;
     roadNS.receiveShadow = true;
     scene.add(roadNS);
 
-    const roadEW = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_LENGTH, ROAD_WIDTH), asphaltMatEW);
+    const roadEW = new THREE.Mesh(
+      new THREE.PlaneGeometry(ROAD_LENGTH, ROAD_WIDTH),
+      new THREE.MeshStandardMaterial({ map: asphaltTexEW, roughness: 0.82 })
+    );
     roadEW.rotation.x = -Math.PI / 2;
-    roadEW.position.y = 0.005;
     roadEW.receiveShadow = true;
     scene.add(roadEW);
 
-    // Intersection Conflict Zone Box Overlay (Subtle Safety Boundary Highlight)
-    const conflictZoneMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.04,
-      depthWrite: false
-    });
-    const conflictZoneMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(JUNCTION_CLEAR_BOUND * 2, JUNCTION_CLEAR_BOUND * 2),
-      conflictZoneMat
+    // Intersection center junction box texture
+    const junctionBox = new THREE.Mesh(
+      new THREE.PlaneGeometry(ROAD_WIDTH, ROAD_WIDTH),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 })
     );
-    conflictZoneMesh.rotation.x = -Math.PI / 2;
-    conflictZoneMesh.position.y = 0.012;
-    scene.add(conflictZoneMesh);
+    junctionBox.rotation.x = -Math.PI / 2;
+    junctionBox.position.y = 0.005;
+    junctionBox.receiveShadow = true;
+    scene.add(junctionBox);
 
-    // Raised Sidewalks flush with road edges (+/- 8m)
-    const curbMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.82 });
+    const curbMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
     function createSidewalkCorner(x, z) {
       const sw = new THREE.Mesh(new THREE.BoxGeometry(150, 0.35, 150), curbMat);
       sw.position.set(x, 0.175, z);
@@ -722,7 +1503,7 @@
     createSidewalkCorner(83, -83);
     createSidewalkCorner(-83, -83);
 
-    const poleSteelMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.3 });
+    const poleSteelMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.82, roughness: 0.28 });
     const lampGlowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfde047, emissiveIntensity: 1.2 });
 
     function addStreetLamp(x, z, armDirX, armDirZ) {
@@ -732,10 +1513,7 @@
       post.castShadow = true;
       g.add(post);
 
-      const arm = new THREE.Mesh(
-        new THREE.BoxGeometry(Math.abs(armDirX) > 0 ? 2.6 : 0.18, 0.16, Math.abs(armDirZ) > 0 ? 2.6 : 0.18),
-        poleSteelMat
-      );
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(armDirX) > 0 ? 2.6 : 0.18, 0.16, Math.abs(armDirZ) > 0 ? 2.6 : 0.18), poleSteelMat);
       arm.position.set(armDirX * 1.2, 7.4, armDirZ * 1.2);
       g.add(arm);
 
@@ -805,7 +1583,6 @@
         stripe.position.y = y;
         bGroup.add(stripe);
       }
-
       if (h >= 75) {
         const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.3, 8, 8), poleSteelMat);
         spire.position.y = h + 4.35;
@@ -817,7 +1594,6 @@
       bGroup.position.set(x, 0, z);
       scene.add(bGroup);
     }
-
     createBuilding(38, 38, 28, 28, 62);
     createBuilding(84, 42, 42, 34, 96);
     createBuilding(42, 84, 34, 42, 78);
@@ -832,16 +1608,15 @@
     createBuilding(-46, -86, 36, 36, 84);
 
     // -------------------------------------------------------------
-    // 4. ROAD MARKINGS (Center Lines, Dashed Lane Dividers, Stoplines, Crosswalks)
+    // 4. ROAD MARKINGS (Center Lines, Dashed Lanes, Stoplines, Crosswalks)
     // -------------------------------------------------------------
     const whiteMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
     const yellowMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
 
     function createMarkings() {
       const mGroup = new THREE.Group();
-
-      for (const offset of [-0.25, 0.25]) {
-        const clNS1 = new THREE.Mesh(new THREE.PlaneGeometry(0.22, ROAD_LENGTH / 2 - STOPLINE_DIST), yellowMat);
+      for (const offset of [-0.24, 0.24]) {
+        const clNS1 = new THREE.Mesh(new THREE.PlaneGeometry(0.2, ROAD_LENGTH / 2 - STOPLINE_DIST), yellowMat);
         clNS1.rotation.x = -Math.PI / 2;
         clNS1.position.set(offset, 0.02, ROAD_LENGTH / 4 + STOPLINE_DIST / 2);
         mGroup.add(clNS1);
@@ -850,7 +1625,7 @@
         clNS2.position.z = -(ROAD_LENGTH / 4 + STOPLINE_DIST / 2);
         mGroup.add(clNS2);
 
-        const clEW1 = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_LENGTH / 2 - STOPLINE_DIST, 0.22), yellowMat);
+        const clEW1 = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_LENGTH / 2 - STOPLINE_DIST, 0.2), yellowMat);
         clEW1.rotation.x = -Math.PI / 2;
         clEW1.position.set(ROAD_LENGTH / 4 + STOPLINE_DIST / 2, 0.02, offset);
         mGroup.add(clEW1);
@@ -922,24 +1697,21 @@
     createMarkings();
 
     // -------------------------------------------------------------
-    // 5. 3D SENSOR ARRAYS, ROADSIDE GANTRIES & FLOATING LABELS
+    // 5. 3D SENSOR ARRAYS, ROADSIDE GANTRIES & SPRITE LABELS
     // -------------------------------------------------------------
     const sensorsGroup = new THREE.Group();
 
     function createLabelSprite(text, borderColor) {
-      if (typeof document === "undefined") return new THREE.Sprite();
       const canvas = document.createElement("canvas");
       canvas.width = 360;
       canvas.height = 76;
       const ctx = canvas.getContext("2d");
-      if (!ctx) return new THREE.Sprite();
 
       ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
       ctx.strokeStyle = borderColor;
       ctx.lineWidth = 4;
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(4, 4, 352, 68, 12);
-      else ctx.rect(4, 4, 352, 68);
+      ctx.roundRect(4, 4, 352, 68, 12);
       ctx.fill();
       ctx.stroke();
 
@@ -950,8 +1722,7 @@
       ctx.fillText(text, 180, 38);
 
       const tex = new THREE.CanvasTexture(canvas);
-      const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-      const sprite = new THREE.Sprite(spriteMat);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
       sprite.scale.set(13, 2.75, 1);
       return sprite;
     }
@@ -1006,14 +1777,13 @@
 
     addSensorGantry(-HALF_ROAD - 1.2, DILEMMA_DIST, 0, 0xf97316);
     addSensorGantry(HALF_ROAD + 1.2, -DILEMMA_DIST, Math.PI, 0xf97316);
-    addSensorGantry(DILEMMA_DIST, HALF_ROAD + 1.2, Math.PI / 2, 0xf97316);
-    addSensorGantry(-DILEMMA_DIST, -HALF_ROAD - 1.2, -Math.PI / 2, 0xf97316);
+    addSensorGantry(DILEMMA_DIST, HALF_ROAD + 1.2, -Math.PI / 2, 0xf97316);
+    addSensorGantry(-DILEMMA_DIST, -HALF_ROAD - 1.2, Math.PI / 2, 0xf97316);
 
     const radarMat = new THREE.MeshBasicMaterial({
       color: 0x10b981, transparent: true, opacity: 0.2, wireframe: true
     });
     const radarGeo = new THREE.ConeGeometry(HALF_ROAD * 1.25, 34, 16, 2, true);
-
     const s3_N = new THREE.Mesh(radarGeo, radarMat);
     s3_N.rotation.x = Math.PI / 2;
     s3_N.position.set(-HALF_ROAD / 2, 1.3, RADAR_DIST - 17);
@@ -1033,8 +1803,8 @@
 
     addSensorGantry(-HALF_ROAD - 1.2, RADAR_DIST, 0, 0x10b981);
     addSensorGantry(HALF_ROAD + 1.2, -RADAR_DIST, Math.PI, 0x10b981);
-    addSensorGantry(RADAR_DIST, HALF_ROAD + 1.2, Math.PI / 2, 0x10b981);
-    addSensorGantry(-RADAR_DIST, -HALF_ROAD - 1.2, -Math.PI / 2, 0x10b981);
+    addSensorGantry(RADAR_DIST, HALF_ROAD + 1.2, -Math.PI / 2, 0x10b981);
+    addSensorGantry(-RADAR_DIST, -HALF_ROAD - 1.2, Math.PI / 2, 0x10b981);
 
     const pulseRingMat = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
     const radarRings = [];
@@ -1055,11 +1825,9 @@
     const lblS1 = createLabelSprite("S1: Inductive Loop (15m)", "#06b6d4");
     lblS1.position.set(-HALF_ROAD - 5, 5.5, STOPLINE_DIST + 2);
     sensorsGroup.add(lblS1);
-
     const lblS2 = createLabelSprite("S2: Dilemma Guard (50m)", "#f97316");
     lblS2.position.set(-HALF_ROAD - 6, 7.2, DILEMMA_DIST);
     sensorsGroup.add(lblS2);
-
     const lblS3 = createLabelSprite("S3: mmWave Radar (100m)", "#10b981");
     lblS3.position.set(-HALF_ROAD - 6, 7.2, RADAR_DIST);
     sensorsGroup.add(lblS3);
@@ -1067,13 +1835,11 @@
     scene.add(sensorsGroup);
 
     // -------------------------------------------------------------
-    // 6. 3D TRAFFIC LIGHT POSTS & EMISSIVE LEDS (PROPERLY ORIENTED)
+    // 6. 3D TRAFFIC LIGHT POSTS & EMISSIVE LEDS
     // -------------------------------------------------------------
     const trafficLights = [];
-
     function createTrafficLight(x, z, rotY) {
       const grp = new THREE.Group();
-
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 7.0, 16), poleSteelMat);
       pole.position.y = 3.5;
       pole.castShadow = true;
@@ -1084,8 +1850,10 @@
       mast.position.set(2.2, 6.6, 0);
       grp.add(mast);
 
-      const boxMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45 });
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.2, 0.6), boxMat);
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 2.2, 0.6),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45 })
+      );
       box.position.set(4.1, 6.3, 0);
       grp.add(box);
 
@@ -1114,955 +1882,269 @@
         setPhase: (color) => {
           redMat.emissive.setHex(color === 'red' ? 0xff2222 : 0x000000);
           redMat.color.setHex(color === 'red' ? 0xff4444 : 0x220000);
-
           yellowMat.emissive.setHex(color === 'yellow' ? 0xffaa00 : 0x000000);
           yellowMat.color.setHex(color === 'yellow' ? 0xffcc00 : 0x221100);
-
           greenMat.emissive.setHex(color === 'green' ? 0x00ff66 : 0x000000);
           greenMat.color.setHex(color === 'green' ? 0x10b981 : 0x002208);
         }
       };
     }
 
-    // All 4 gantries overhang their approach lanes and face oncoming vehicles
     const tl_N = createTrafficLight(-HALF_ROAD - 1.6, STOPLINE_DIST + 1, 0);
     const tl_S = createTrafficLight(HALF_ROAD + 1.6, -STOPLINE_DIST - 1, Math.PI);
-    const tl_E = createTrafficLight(STOPLINE_DIST + 1, HALF_ROAD + 1.6, Math.PI / 2);
-    const tl_W = createTrafficLight(-STOPLINE_DIST - 1, -HALF_ROAD - 1.6, -Math.PI / 2);
-
-    trafficLights.push({ dir: 'NS', tl: tl_N });
-    trafficLights.push({ dir: 'NS', tl: tl_S });
-    trafficLights.push({ dir: 'EW', tl: tl_E });
-    trafficLights.push({ dir: 'EW', tl: tl_W });
+    const tl_E = createTrafficLight(STOPLINE_DIST + 1, HALF_ROAD + 1.6, -Math.PI / 2);
+    const tl_W = createTrafficLight(-STOPLINE_DIST - 1, -HALF_ROAD - 1.6, Math.PI / 2);
+    trafficLights.push({ dir: 'NS', tl: tl_N }, { dir: 'NS', tl: tl_S }, { dir: 'EW', tl: tl_E }, { dir: 'EW', tl: tl_W });
 
     // -------------------------------------------------------------
-    // 7. SHARED VEHICLE GEOMETRY CACHE (ZERO GPU MEMORY LEAKS)
+    // 7. POOLED GEOMETRIES & MATERIALS FOR HIGH-FPS VEHICLE RENDERING
     // -------------------------------------------------------------
-    const VEHICLE_SPECS = {
-      sedan:     { width: 2.05, length: 4.4, bodyHeight: 0.72, cabinScaleZ: 0.52, cabinH: 0.68, maxSpeed: 13.5, accel: 3.3, comfBrake: 3.4 },
-      suv:       { width: 2.15, length: 4.8, bodyHeight: 0.95, cabinScaleZ: 0.56, cabinH: 0.75, maxSpeed: 12.8, accel: 3.0, comfBrake: 3.2 },
-      bus:       { width: 2.45, length: 8.2, bodyHeight: 2.30, cabinScaleZ: 0.90, cabinH: 0.85, maxSpeed: 10.2, accel: 2.1, comfBrake: 2.8 },
-      ambulance: { width: 2.15, length: 5.6, bodyHeight: 1.55, cabinScaleZ: 0.80, cabinH: 0.30, maxSpeed: 16.5, accel: 4.4, comfBrake: 4.0 }
-    };
+    const CAR_PALETTE = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0xe2e8f0, 0x0284c7];
+    const sharedBodyMats = CAR_PALETTE.map(c => new THREE.MeshStandardMaterial({ color: c, metalness: 0.65, roughness: 0.35 }));
+    const sharedBusMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.45, roughness: 0.4 });
+    const sharedAmbMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.4, roughness: 0.3 });
+    const sharedRedStripeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.3 });
+    const sharedGlassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.95 });
+    const sharedHeadMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 1.1 });
+    const sharedWheelMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 });
+    const sharedRimMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
+    const sharedShadowMat = new THREE.MeshBasicMaterial({ color: 0x020617, transparent: true, opacity: 0.45 });
+    const sharedWheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 12);
+    const sharedRimGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.30, 8);
+    const sharedLampGeo = new THREE.BoxGeometry(0.36, 0.2, 0.1);
+    const obbNormalMat = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.7 });
+    const obbAlertMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.95 });
 
-    const SharedGeo = {
-      wheel: new THREE.CylinderGeometry(0.38, 0.38, 0.3, 12),
-      headlight: new THREE.BoxGeometry(0.36, 0.22, 0.1),
-      taillight: new THREE.BoxGeometry(0.36, 0.2, 0.1),
-      blinker: new THREE.BoxGeometry(0.22, 0.18, 0.16),
-      sirenBox: new THREE.BoxGeometry(0.65, 0.25, 0.4),
-      headPool: new THREE.PlaneGeometry(5.2, 8.5),
-      bodies: {},
-      cabins: {},
-      busWindows: new THREE.BoxGeometry(2.49, 0.85, 7.6),
-      ambStripe: new THREE.BoxGeometry(2.20, 0.28, 5.62)
-    };
-    for (const [k, sp] of Object.entries(VEHICLE_SPECS)) {
-      SharedGeo.bodies[k] = new THREE.BoxGeometry(sp.width, sp.bodyHeight, sp.length);
-      SharedGeo.cabins[k] = new THREE.BoxGeometry(sp.width - 0.3, sp.cabinH, sp.length * sp.cabinScaleZ);
-    }
+    let showOBBOverlays = false;
+    const meshRegistry = new Map();
 
-    const SharedMat = {
-      wheel: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 }),
-      cabin: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.92 }),
-      headlight: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 1.1 }),
-      ambStripe: new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.3 }),
-      headPool: headlightTex ? new THREE.MeshBasicMaterial({
-        map: headlightTex, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false
-      }) : null
-    };
+    function createVehicleMeshForAgent(agent) {
+      const grp = new THREE.Group();
+      const w = agent.width;
+      const len = agent.length;
+      const isBus = (agent.type === "bus");
+      const isAmb = (agent.type === "ambulance");
+      const isSuv = (agent.type === "suv");
+      const bodyHeight = isBus ? 2.25 : isAmb ? 1.5 : isSuv ? 0.92 : 0.70;
 
-    const CAR_PALETTE = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0xf8fafc, 0x0284c7];
+      // Ground contact shadow plane
+      const contact = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.4, len + 0.4), sharedShadowMat);
+      contact.rotation.x = -Math.PI / 2;
+      contact.position.y = 0.03;
+      grp.add(contact);
 
-    function createVehicleMesh(type, colorHex) {
-      const sp = VEHICLE_SPECS[type];
-      const root = new THREE.Group();
-      const chassis = new THREE.Group(); // Child group for realistic pitch/roll suspension
-      root.add(chassis);
-
-      const bodyColor = (type === "ambulance") ? 0xf8fafc : (type === "bus") ? 0xf59e0b : colorHex;
-      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.65, roughness: 0.35 });
-      const body = new THREE.Mesh(SharedGeo.bodies[type], bodyMat);
-      body.position.y = 0.38 + sp.bodyHeight / 2;
+      const bodyMat = isAmb ? sharedAmbMat : isBus ? sharedBusMat : sharedBodyMats[agent.colorIdx % sharedBodyMats.length];
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, bodyHeight, len), bodyMat);
+      body.position.y = 0.38 + bodyHeight / 2;
       body.castShadow = true;
-      chassis.add(body);
+      grp.add(body);
 
-      const disposableMats = [bodyMat];
-
-      if (type === "sedan" || type === "suv") {
-        const cabin = new THREE.Mesh(SharedGeo.cabins[type], SharedMat.cabin);
-        cabin.position.set(0, 0.38 + sp.bodyHeight + sp.cabinH * 0.45, -0.2);
+      if (!isBus && !isAmb) {
+        const cabin = new THREE.Mesh(
+          new THREE.BoxGeometry(w - 0.28, isSuv ? 0.72 : 0.64, len * 0.52),
+          sharedGlassMat
+        );
+        cabin.position.set(0, 0.38 + bodyHeight + 0.30, -0.18);
         cabin.castShadow = true;
-        chassis.add(cabin);
-      } else if (type === "bus") {
-        const win = new THREE.Mesh(SharedGeo.busWindows, SharedMat.cabin);
-        win.position.y = 1.9;
-        chassis.add(win);
-      } else if (type === "ambulance") {
-        const stripe = new THREE.Mesh(SharedGeo.ambStripe, SharedMat.ambStripe);
-        stripe.position.y = 1.15;
-        chassis.add(stripe);
+        grp.add(cabin);
+      } else if (isBus) {
+        const windowStrip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.85, len - 0.6), sharedGlassMat);
+        windowStrip.position.y = 1.9;
+        grp.add(windowStrip);
+      } else if (isAmb) {
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, 0.26, len + 0.02), sharedRedStripeMat);
+        stripe.position.y = 1.12;
+        grp.add(stripe);
 
         const sirenRedMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xff0000, emissiveIntensity: 1.5 });
         const sirenBlueMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x0066ff, emissiveIntensity: 1.5 });
-        const barRed = new THREE.Mesh(SharedGeo.sirenBox, sirenRedMat);
-        barRed.position.set(-0.4, 2.08, 1.4);
-        const barBlue = new THREE.Mesh(SharedGeo.sirenBox, sirenBlueMat);
-        barBlue.position.set(0.4, 2.08, 1.4);
-        chassis.add(barRed);
-        chassis.add(barBlue);
-        root.sirenMats = [sirenRedMat, sirenBlueMat];
-        disposableMats.push(sirenRedMat, sirenBlueMat);
+        const barRed = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.24, 0.38), sirenRedMat);
+        barRed.position.set(-0.38, 2.02, 1.4);
+        const barBlue = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.24, 0.38), sirenBlueMat);
+        barBlue.position.set(0.38, 2.02, 1.4);
+        grp.add(barRed, barBlue);
+        grp.sirenMats = [sirenRedMat, sirenBlueMat];
       }
 
-      // Headlights
-      const hl1 = new THREE.Mesh(SharedGeo.headlight, SharedMat.headlight);
-      hl1.position.set(-sp.width * 0.33, 0.72, sp.length / 2 + 0.02);
+      // Front Headlights (+Z local)
+      const hl1 = new THREE.Mesh(sharedLampGeo, sharedHeadMat);
+      hl1.position.set(-w * 0.33, 0.68, len / 2 + 0.02);
       const hl2 = hl1.clone();
-      hl2.position.x = sp.width * 0.33;
-      chassis.add(hl1, hl2);
+      hl2.position.x = w * 0.33;
+      grp.add(hl1, hl2);
 
-      // Soft ground headlight pool
-      let headPoolMesh = null;
-      if (SharedMat.headPool) {
-        headPoolMesh = new THREE.Mesh(SharedGeo.headPool, SharedMat.headPool);
-        headPoolMesh.rotation.x = -Math.PI / 2;
-        headPoolMesh.position.set(0, 0.04, sp.length / 2 + 4.3);
-        root.add(headPoolMesh);
-      }
-
-      // Taillights (dynamic brake glow per vehicle)
+      // Dynamic Rear Brake Taillights (-Z local)
       const tailMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.4 });
-      const tl1 = new THREE.Mesh(SharedGeo.taillight, tailMat);
-      tl1.position.set(-sp.width * 0.33, 0.72, -sp.length / 2 - 0.02);
+      const tl1 = new THREE.Mesh(sharedLampGeo, tailMat);
+      tl1.position.set(-w * 0.33, 0.68, -len / 2 - 0.02);
       const tl2 = tl1.clone();
-      tl2.position.x = sp.width * 0.33;
-      chassis.add(tl1, tl2);
-      disposableMats.push(tailMat);
+      tl2.position.x = w * 0.33;
+      grp.add(tl1, tl2);
 
-      // Left/Right Turn Signals
-      const leftTurnMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xffaa00, emissiveIntensity: 0.0 });
-      const rightTurnMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xffaa00, emissiveIntensity: 0.0 });
-      const blL = new THREE.Mesh(SharedGeo.blinker, leftTurnMat);
-      blL.position.set(-sp.width * 0.48, 0.65, sp.length * 0.42);
-      const blR = new THREE.Mesh(SharedGeo.blinker, rightTurnMat);
-      blR.position.set(sp.width * 0.48, 0.65, sp.length * 0.42);
-      chassis.add(blL, blR);
-      disposableMats.push(leftTurnMat, rightTurnMat);
+      // Amber Lane-Change Blinkers (Left/Right front & rear corners)
+      const blinkMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.0 });
+      const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.25), blinkMat);
+      b1.position.set(-w / 2 - 0.02, 0.68, len / 2 - 0.3);
+      const b2 = b1.clone();
+      b2.position.set(w / 2 + 0.02, 0.68, len / 2 - 0.3);
+      grp.add(b1, b2);
 
-      // Wheels
+      // 4 Wheels + Metallic Rims
       const wheels = [];
-      const wheelZ = sp.length * 0.32;
-      for (const [wx, wz] of [
-        [-sp.width / 2 - 0.04, wheelZ], [sp.width / 2 + 0.04, wheelZ],
-        [-sp.width / 2 - 0.04, -wheelZ], [sp.width / 2 + 0.04, -wheelZ]
-      ]) {
-        const wheel = new THREE.Mesh(SharedGeo.wheel, SharedMat.wheel);
-        wheel.rotation.z = Math.PI / 2;
-        wheel.position.set(wx, 0.38, wz);
-        root.add(wheel);
-        wheels.push(wheel);
+      const wheelZ = len * 0.32;
+      for (const [wx, wz] of [[-w / 2 - 0.04, wheelZ], [w / 2 + 0.04, wheelZ], [-w / 2 - 0.04, -wheelZ], [w / 2 + 0.04, -wheelZ]]) {
+        const wheelGrp = new THREE.Group();
+        const tire = new THREE.Mesh(sharedWheelGeo, sharedWheelMat);
+        tire.rotation.z = Math.PI / 2;
+        const rim = new THREE.Mesh(sharedRimGeo, sharedRimMat);
+        rim.rotation.z = Math.PI / 2;
+        wheelGrp.add(tire, rim);
+        wheelGrp.position.set(wx, 0.38, wz);
+        grp.add(wheelGrp);
+        wheels.push(wheelGrp);
       }
 
-      root.chassis = chassis;
-      root.wheels = wheels;
-      root.tailMat = tailMat;
-      root.turnMats = { left: leftTurnMat, right: rightTurnMat };
-      root.headPoolMesh = headPoolMesh;
-      root.disposableMats = disposableMats;
-      return root;
+      // Wireframe OBB Debug Overlay (toggled via Safety OBB button)
+      const obbEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.3, bodyHeight + 0.6, len + 0.8));
+      const obbLine = new THREE.LineSegments(obbEdges, obbNormalMat);
+      obbLine.position.y = (bodyHeight + 0.6) / 2 + 0.15;
+      obbLine.visible = showOBBOverlays;
+      grp.add(obbLine);
+
+      grp.wheels = wheels;
+      grp.tailMat = tailMat;
+      grp.blinkMat = blinkMat;
+      grp.obbLine = obbLine;
+      scene.add(grp);
+      return grp;
     }
 
     // -------------------------------------------------------------
-    // 8. 2D OBB (SEPARATING AXIS THEOREM) & PREDICTIVE COLLISION ENGINE
+    // 8. CONNECT PHYSICS CORE TO 3D VIEW + HUD
     // -------------------------------------------------------------
-    const SAFETY_LONGITUDINAL_GAP = 2.6; // Minimum bumper-to-bumper standstill gap (m)
-    const SAFETY_LATERAL_PAD = 0.25;     // Lateral clearance buffer (m)
+    const simCore = new TrafficSimulationCore();
 
-    function makeOBB(cx, cz, heading, halfW, halfL) {
-      const sinH = Math.sin(heading);
-      const cosH = Math.cos(heading);
-      return { cx, cz, halfW, halfL, heading, sinH, cosH };
-    }
+    function syncVisualMeshes(dt, elapsedTime) {
+      const activeIds = new Set();
 
-    /**
-     * Exact 2D Oriented Bounding Box intersection check using Separating Axis Theorem (SAT).
-     * Local forward (+Z) axis in Three.js rotates to (sinH, cosH); local +X maps to (cosH, -sinH).
-     */
-    function checkOBBOverlap(a, b) {
-      const dx = b.cx - a.cx;
-      const dz = b.cz - a.cz;
+      for (let i = 0; i < simCore.vehicles.length; i++) {
+        const v = simCore.vehicles[i];
+        activeIds.add(v.id);
 
-      // 4 candidate separating axes (2 from A, 2 from B)
-      const axes = [
-        [a.cosH, -a.sinH], [a.sinH, a.cosH],
-        [b.cosH, -b.sinH], [b.sinH, b.cosH]
-      ];
-
-      let minOverlap = Infinity;
-      for (let i = 0; i < 4; i++) {
-        const ax = axes[i][0];
-        const az = axes[i][1];
-
-        const projA = a.halfW * Math.abs(ax * a.cosH + az * (-a.sinH))
-                    + a.halfL * Math.abs(ax * a.sinH + az * a.cosH);
-        const projB = b.halfW * Math.abs(ax * b.cosH + az * (-b.sinH))
-                    + b.halfL * Math.abs(ax * b.sinH + az * b.cosH);
-        const dist = Math.abs(dx * ax + dz * az);
-
-        const overlap = (projA + projB) - dist;
-        if (overlap <= 0) return { collided: false, overlap: 0 };
-        if (overlap < minOverlap) minOverlap = overlap;
-      }
-      return { collided: true, overlap: minOverlap };
-    }
-
-    // Approach spatial transform helper (Left-Hand Traffic consistent)
-    function approachLocalToWorld(approach, distance, laneOffset) {
-      if (approach === 'N') return { x: -laneOffset, z: distance, baseHeading: Math.PI, dirX: 0, dirZ: -1 };
-      if (approach === 'S') return { x: laneOffset, z: -distance, baseHeading: 0, dirX: 0, dirZ: 1 };
-      if (approach === 'E') return { x: distance, z: laneOffset, baseHeading: -Math.PI / 2, dirX: -1, dirZ: 0 };
-      return { x: -distance, z: -laneOffset, baseHeading: Math.PI / 2, dirX: 1, dirZ: 0 };
-    }
-
-    function smoothstep(u) {
-      const t = Math.max(0, Math.min(1, u));
-      return t * t * (3 - 2 * t);
-    }
-
-    function smoothstepDeriv(u) {
-      const t = Math.max(0, Math.min(1, u));
-      return 6 * t * (1 - t);
-    }
-
-    // -------------------------------------------------------------
-    // 9. VEHICLE3D: IDM + ACC + PID + SPLINE LANE-CHANGING
-    // -------------------------------------------------------------
-    const vehicles = [];
-    let nextVehicleId = 1;
-    let totalPassed = 0;
-    let totalLaneChanges = 0;
-    let totalCollisionsDetected = 0;
-
-    class Vehicle3D {
-      constructor(approach, forceType = null, forceLane = null, startDistanceOverride = null) {
-        this.id = nextVehicleId++;
-        this.approach = approach;
-        this.laneIdx = forceLane !== null ? forceLane : (Math.random() < 0.5 ? 0 : 1);
-
-        const r = Math.random();
-        this.type = forceType || (r < 0.14 ? "bus" : r < 0.42 ? "suv" : "sedan");
-        this.isEmergency = (this.type === "ambulance");
-        const sp = VEHICLE_SPECS[this.type];
-
-        this.width = sp.width;
-        this.length = sp.length;
-        this.halfW = sp.width / 2;
-        this.halfL = sp.length / 2;
-
-        // IDM + PID Parameters
-        this.v0 = sp.maxSpeed * (0.94 + Math.random() * 0.12); // Desired free-flow speed
-        this.maxAccel = sp.accel;
-        this.comfBrake = sp.comfBrake;
-        this.maxBrake = 7.5; // Emergency braking deceleration cap (m/s^2)
-        this.timeHeadway = this.isEmergency ? 0.95 : 1.35;
-        this.minGap = SAFETY_LONGITUDINAL_GAP;
-
-        this.speed = this.v0 * 0.9;
-        this.accel = 0;
-        this.pidIntegral = 0;
-        this.pidPrevErr = 0;
-
-        // Lane-Change Spline State
-        this.laneOffset = LANE_OFFSETS[this.laneIdx];
-        this.isChangingLane = false;
-        this.lcStartLane = this.laneIdx;
-        this.lcTargetLane = this.laneIdx;
-        this.lcProgress = 0;
-        this.lcDuration = 1.45; // Smooth 1.45s cubic Hermite lateral transition
-        this.lcCooldown = 2.0;
-
-        this.distance = startDistanceOverride !== null ? startDistanceOverride : 155;
-        this.hasCrossed = false;
-
-        // World pose & OBB
-        const pose = approachLocalToWorld(this.approach, this.distance, this.laneOffset);
-        this.x = pose.x;
-        this.z = pose.z;
-        this.heading = pose.baseHeading;
-        this.vx = pose.dirX * this.speed;
-        this.vz = pose.dirZ * this.speed;
-        this.yawOffset = 0;
-
-        this.mesh = IS_HEADLESS ? null : createVehicleMesh(this.type, CAR_PALETTE[Math.floor(Math.random() * CAR_PALETTE.length)]);
-        if (this.mesh) {
-          scene.add(this.mesh);
-          this.syncMesh(0);
-        }
-      }
-
-      getOBB(padW = 0, padL = 0) {
-        return makeOBB(this.x, this.z, this.heading, this.halfW + padW, this.halfL + padL);
-      }
-
-      getPredictedOBB(dtLookahead, padW = 0, padL = 0) {
-        const px = this.x + this.vx * dtLookahead;
-        const pz = this.z + this.vz * dtLookahead;
-        return makeOBB(px, pz, this.heading, this.halfW + padW, this.halfL + padL);
-      }
-
-      occupiesLane(laneIdx) {
-        if (this.laneIdx === laneIdx) return true;
-        if (this.isChangingLane && (this.lcStartLane === laneIdx || this.lcTargetLane === laneIdx)) return true;
-        return false;
-      }
-
-      isInJunctionBox(margin = 0) {
-        return Math.abs(this.x) <= (JUNCTION_CLEAR_BOUND + margin) &&
-               Math.abs(this.z) <= (JUNCTION_CLEAR_BOUND + margin);
-      }
-
-      /**
-       * Intelligent Driver Model (IDM) longitudinal acceleration.
-       */
-      computeIDMAccel(gap, deltaV) {
-        const s = Math.max(0.15, gap);
-        const sStar = this.minGap + Math.max(
-          0,
-          this.speed * this.timeHeadway +
-          (this.speed * deltaV) / (2.0 * Math.sqrt(this.maxAccel * this.comfBrake))
-        );
-        const freeTerm = 1.0 - Math.pow(this.speed / Math.max(1.0, this.v0), 4);
-        const interactTerm = Math.pow(sStar / s, 2);
-        return this.maxAccel * (freeTerm - interactTerm);
-      }
-
-      /**
-       * Pass 1 (Read-Only Snapshot): Evaluate IDM, ACC, Predictive OBB, and Safe Lane Changing.
-       */
-      planControl(dt, signalColor, allVehicles, junctionBlockedByPerp) {
-        this.lcCooldown = Math.max(0, this.lcCooldown - dt);
-
-        // 1. Find closest leading vehicle in same/overlapping lane
-        let leader = null;
-        let leaderGap = Infinity;
-        for (let i = 0; i < allVehicles.length; i++) {
-          const other = allVehicles[i];
-          if (other === this || other.approach !== this.approach) continue;
-          if (!other.occupiesLane(this.laneIdx) && !(this.isChangingLane && other.occupiesLane(this.lcTargetLane))) continue;
-
-          if (other.distance < this.distance) {
-            const bumperGap = (this.distance - this.halfL) - (other.distance + other.halfL);
-            if (bumperGap < leaderGap) {
-              leaderGap = bumperGap;
-              leader = other;
-            }
-          }
+        let mesh = meshRegistry.get(v.id);
+        if (!mesh) {
+          mesh = createVehicleMeshForAgent(v);
+          meshRegistry.set(v.id, mesh);
         }
 
-        // 2. IDM Acceleration vs Real Leader
-        let aIdm = this.maxAccel * (1.0 - Math.pow(this.speed / Math.max(1.0, this.v0), 4));
-        if (leader) {
-          const deltaV = this.speed - leader.speed;
-          aIdm = Math.min(aIdm, this.computeIDMAccel(leaderGap, deltaV));
+        mesh.position.set(v.x, 0, v.z);
+        mesh.rotation.y = v.yaw;
+
+        // Wheel spin proportional to speed
+        const spin = (v.speed * dt) / 0.38;
+        for (let wIdx = 0; wIdx < mesh.wheels.length; wIdx++) {
+          mesh.wheels[wIdx].rotation.x += spin;
         }
 
-        // 3. Traffic Signal + Junction Clearance Guard (Virtual Stopline Vehicle)
-        const distToStopline = (this.distance - this.halfL) - STOPLINE_DIST;
-        const isStopSignal = (signalColor === 'red' || signalColor === 'yellow');
+        // Dynamic brake lights
+        mesh.tailMat.emissiveIntensity = v.isBraking ? 1.7 : 0.35;
 
-        if (distToStopline > -0.5) {
-          let mustHoldAtStopline = false;
+        // Blinker during spline lane change
+        mesh.blinkMat.emissiveIntensity = (v.isChangingLane && Math.sin(elapsedTime * 14) > 0) ? 1.8 : 0.0;
 
-          if (junctionBlockedByPerp) {
-            // Never enter an intersection still occupied by perpendicular cross-traffic!
-            mustHoldAtStopline = true;
-          } else if (signalColor === 'red') {
-            mustHoldAtStopline = true;
-          } else if (signalColor === 'yellow') {
-            // Kinematic stopping distance check: if driver can stop smoothly within max comfort brake, stop;
-            // otherwise clear the intersection instead of impossible brick-wall braking!
-            const minSafeStopDist = (this.speed * this.speed) / (2.0 * (this.comfBrake + 1.2));
-            if (distToStopline >= minSafeStopDist || this.speed < 3.5) {
-              mustHoldAtStopline = true;
-            }
-          }
-
-          if (mustHoldAtStopline) {
-            const stopGap = Math.max(0.15, distToStopline - 0.6);
-            aIdm = Math.min(aIdm, this.computeIDMAccel(stopGap, this.speed));
-          }
-        }
-
-        // 4. Predictive 2D OBB Cross-Traffic & Multi-Vehicle Safety Override
-        // Checks future poses at 0.45s, 0.9s, and 1.4s against ALL other vehicles
-        let predictiveBrakeRequired = false;
-        for (const lookT of [0.45, 0.9, 1.4]) {
-          const myPred = this.getPredictedOBB(lookT, SAFETY_LATERAL_PAD, 0.9);
-          for (let j = 0; j < allVehicles.length; j++) {
-            const other = allVehicles[j];
-            if (other === this) continue;
-            // Fast bounding-circle pre-filter (performance optimization)
-            const roughDx = myPred.cx - other.x;
-            const roughDz = myPred.cz - other.z;
-            if (roughDx * roughDx + roughDz * roughDz > 1200) continue;
-
-            const otherPred = other.getPredictedOBB(lookT, SAFETY_LATERAL_PAD, 0.9);
-            const hit = checkOBBOverlap(myPred, otherPred);
-            if (hit.collided) {
-              // Yield if the other vehicle is already ahead or already inside the junction
-              const iShouldYield =
-                (other.approach === this.approach && other.distance < this.distance) ||
-                (other.approach !== this.approach && (other.isInJunctionBox(1.5) || (!this.isInJunctionBox(0) && other.distance < this.distance)));
-              if (iShouldYield) {
-                predictiveBrakeRequired = true;
-                break;
-              }
-            }
-          }
-          if (predictiveBrakeRequired) break;
-        }
-
-        if (predictiveBrakeRequired) {
-          aIdm = Math.min(aIdm, -this.maxBrake);
-        }
-
-        // 5. Deadlock Prevention inside Intersection Box:
-        // If already committed past stopline and no leader directly ahead, maintain clear exit speed
-        if (this.distance - this.halfL < STOPLINE_DIST && this.distance > -JUNCTION_CLEAR_BOUND && (!leader || leaderGap > 10.0) && !predictiveBrakeRequired) {
-          if (this.speed < 5.5) {
-            aIdm = Math.max(aIdm, this.maxAccel * 0.85);
-          }
-        }
-
-        // 6. PID Speed Tracking Controller on Target Velocity derived from IDM acceleration
-        const desiredSpeed = Math.max(0, Math.min(this.v0, this.speed + aIdm * dt));
-        const speedErr = desiredSpeed - this.speed;
-        this.pidIntegral = Math.max(-3.0, Math.min(3.0, this.pidIntegral + speedErr * dt));
-        const pidDeriv = dt > 0 ? (speedErr - this.pidPrevErr) / dt : 0;
-        this.pidPrevErr = speedErr;
-
-        // PID blends smoothly with feedforward IDM acceleration
-        const pidOutput = aIdm + 0.65 * speedErr + 0.08 * this.pidIntegral + 0.02 * pidDeriv;
-        this.plannedAccel = Math.max(-this.maxBrake, Math.min(this.maxAccel, pidOutput));
-
-        // 7. Safe Lane-Changing Evaluation (MOBIL-style + Target-Lane Predictive OBB Check)
-        if (!this.isChangingLane && this.lcCooldown <= 0 && this.distance > STOPLINE_DIST + 26 && this.distance < 145) {
-          const slowerLeaderAhead = leader && leaderGap < 24 && (leader.speed < this.v0 * 0.82 || (this.isEmergency && leaderGap < 30));
-          if (slowerLeaderAhead) {
-            const targetLane = 1 - this.laneIdx;
-            if (this.isTargetLaneSafe(targetLane, allVehicles)) {
-              this.isChangingLane = true;
-              this.lcStartLane = this.laneIdx;
-              this.lcTargetLane = targetLane;
-              this.lcProgress = 0;
-              this.lcCooldown = 3.5;
-              totalLaneChanges++;
-              if (typeof document !== "undefined") {
-                const el = document.getElementById("stat-lanes");
-                if (el) el.innerText = totalLaneChanges;
-              }
-            }
-          }
-        }
-      }
-
-      isTargetLaneSafe(targetLane, allVehicles) {
-        const targetOffset = LANE_OFFSETS[targetLane];
-        const minFrontGap = this.length + 7.5;
-        const minRearGap = this.length + 8.5;
-
-        for (let i = 0; i < allVehicles.length; i++) {
-          const other = allVehicles[i];
-          if (other === this || other.approach !== this.approach) continue;
-          if (!other.occupiesLane(targetLane)) continue;
-
-          if (other.distance <= this.distance) {
-            // Vehicle ahead in target lane
-            const fg = (this.distance - this.halfL) - (other.distance + other.halfL);
-            const relClosing = Math.max(0, this.speed - other.speed);
-            if (fg < minFrontGap + relClosing * 1.4) return false;
-          } else {
-            // Vehicle behind in target lane
-            const rg = (other.distance - other.halfL) - (this.distance + this.halfL);
-            const rearClosing = Math.max(0, other.speed - this.speed);
-            if (rg < minRearGap + rearClosing * 1.6) return false;
-          }
-        }
-
-        // Predictive OBB check along mid-spline lateral coordinate
-        const midLat = (this.laneOffset + targetOffset) * 0.5;
-        const midPose = approachLocalToWorld(this.approach, Math.max(STOPLINE_DIST + 8, this.distance - this.speed * 0.7), midLat);
-        const midOBB = makeOBB(midPose.x, midPose.z, midPose.baseHeading, this.halfW + 0.4, this.halfL + 1.5);
-        for (let i = 0; i < allVehicles.length; i++) {
-          const other = allVehicles[i];
-          if (other === this || other.approach !== this.approach) continue;
-          if (checkOBBOverlap(midOBB, other.getPredictedOBB(0.7, 0.3, 1.0)).collided) return false;
-        }
-        return true;
-      }
-
-      /**
-       * Pass 2 (Synchronous Integration): Integrate velocity, spline position, heading & mesh transform.
-       */
-      integrate(dt, elapsedTime) {
-        this.accel = this.plannedAccel;
-        this.speed = Math.max(0, Math.min(this.v0 * 1.05, this.speed + this.accel * dt));
-
-        const prevX = this.x;
-        const prevZ = this.z;
-
-        this.distance -= this.speed * dt;
-
-        // Smooth cubic Hermite spline lateral interpolation for lane change
-        let dLatDt = 0;
-        if (this.isChangingLane) {
-          this.lcProgress += dt / this.lcDuration;
-          const startOff = LANE_OFFSETS[this.lcStartLane];
-          const endOff = LANE_OFFSETS[this.lcTargetLane];
-          const deltaOff = endOff - startOff;
-
-          if (this.lcProgress >= 1.0) {
-            this.isChangingLane = false;
-            this.laneIdx = this.lcTargetLane;
-            this.laneOffset = endOff;
-            this.yawOffset = 0;
-          } else {
-            this.laneOffset = startOff + deltaOff * smoothstep(this.lcProgress);
-            dLatDt = (deltaOff * smoothstepDeriv(this.lcProgress)) / this.lcDuration;
-          }
-        }
-
-        const pose = approachLocalToWorld(this.approach, this.distance, this.laneOffset);
-        this.x = pose.x;
-        this.z = pose.z;
-
-        // Analytic world velocity & natural spline yaw alignment
-        const stepDx = this.x - prevX;
-        const stepDz = this.z - prevZ;
-        if (dt > 1e-5 && (Math.abs(stepDx) + Math.abs(stepDz)) > 1e-4 && this.speed > 0.4) {
-          this.vx = stepDx / dt;
-          this.vz = stepDz / dt;
-          this.heading = Math.atan2(this.vx, this.vz);
-        } else {
-          this.vx = pose.dirX * this.speed;
-          this.vz = pose.dirZ * this.speed;
-          this.heading = pose.baseHeading;
-        }
-
-        // Subtle angular diff for chassis body roll during spline turn
-        let angleDiff = this.heading - pose.baseHeading;
-        while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-        while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
-        this.yawOffset = angleDiff;
-
-        if (this.distance < -16 && !this.hasCrossed) {
-          this.hasCrossed = true;
-          totalPassed++;
-          if (typeof document !== "undefined") {
-            const el = document.getElementById("stat-served");
-            if (el) el.innerText = totalPassed;
-          }
-        }
-
-        if (this.mesh) {
-          this.syncMesh(dt, elapsedTime, dLatDt);
-        }
-      }
-
-      syncMesh(dt, elapsedTime = 0, dLatDt = 0) {
-        this.mesh.position.set(this.x, 0, this.z);
-        this.mesh.rotation.y = this.heading;
-
-        // Dynamic chassis pitch (nose dive on braking) & roll (lane change)
-        const targetPitch = Math.max(-0.04, Math.min(0.03, this.accel * 0.006));
-        const targetRoll = Math.max(-0.06, Math.min(0.06, -dLatDt * 0.015));
-        this.mesh.chassis.rotation.x += (targetPitch - this.mesh.chassis.rotation.x) * 0.2;
-        this.mesh.chassis.rotation.z += (targetRoll - this.mesh.chassis.rotation.z) * 0.2;
-
-        // Spin wheels accurately
-        const wheelRot = (this.speed * dt) / 0.38;
-        this.mesh.wheels.forEach(w => { w.rotation.x += wheelRot; });
-
-        // Brake lights
-        this.mesh.tailMat.emissiveIntensity = (this.accel < -0.5 || this.speed < 0.4) ? 1.55 : 0.4;
-
-        // Turn signal blinkers during lane change
-        const blinkOn = Math.sin(elapsedTime * 14) > 0;
-        const turningRight = this.isChangingLane && (this.lcTargetLane > this.lcStartLane);
-        const turningLeft = this.isChangingLane && (this.lcTargetLane < this.lcStartLane);
-        this.mesh.turnMats.right.emissiveIntensity = (turningRight && blinkOn) ? 1.8 : 0.0;
-        this.mesh.turnMats.left.emissiveIntensity = (turningLeft && blinkOn) ? 1.8 : 0.0;
-
-        // Headlight pool visibility in Night vs Day
-        if (this.mesh.headPoolMesh) {
-          this.mesh.headPoolMesh.visible = isNight;
-        }
-
-        // Flash ambulance sirens
-        if (this.isEmergency && this.mesh.sirenMats) {
+        // Emergency siren strobe
+        if (v.isEmergency && mesh.sirenMats) {
           const flash = Math.sin(elapsedTime * 18) > 0;
-          this.mesh.sirenMats[0].emissiveIntensity = flash ? 2.2 : 0.1;
-          this.mesh.sirenMats[1].emissiveIntensity = flash ? 0.1 : 2.2;
+          mesh.sirenMats[0].emissiveIntensity = flash ? 2.4 : 0.1;
+          mesh.sirenMats[1].emissiveIntensity = flash ? 0.1 : 2.4;
+        }
+
+        // OBB overlay status
+        mesh.obbLine.visible = showOBBOverlays;
+        if (showOBBOverlays) {
+          mesh.obbLine.material = v.predictiveAlert ? obbAlertMat : obbNormalMat;
         }
       }
 
-      destroy() {
-        if (this.mesh) {
-          scene.remove(this.mesh);
-          this.mesh.disposableMats.forEach(m => m.dispose());
-          this.mesh = null;
+      // Remove stale meshes cleanly
+      for (const [id, mesh] of meshRegistry.entries()) {
+        if (!activeIds.has(id)) {
+          scene.remove(mesh);
+          meshRegistry.delete(id);
         }
       }
     }
 
-    /**
-     * Hard non-overlap enforcement & OBB collision validator.
-     * Ensures zero same-lane rear-end clipping if extreme frame spike occurs,
-     * and audits all vehicle pairs for SAT OBB collisions.
-     */
-    function enforceSafetyAndAuditOBB() {
-      // 1. Hard same-lane longitudinal safety clamp (last-resort numerical invariant)
-      for (const app of APPROACHES) {
-        for (const lane of [0, 1]) {
-          const laneCars = vehicles
-            .filter(v => v.approach === app && v.occupiesLane(lane))
-            .sort((a, b) => a.distance - b.distance);
-          for (let i = 1; i < laneCars.length; i++) {
-            const front = laneCars[i - 1];
-            const rear = laneCars[i];
-            const minCenterDist = front.halfL + rear.halfL + SAFETY_LONGITUDINAL_GAP * 0.9;
-            if ((rear.distance - front.distance) < minCenterDist) {
-              rear.distance = front.distance + minCenterDist;
-              rear.speed = Math.min(rear.speed, front.speed);
-              const pose = approachLocalToWorld(rear.approach, rear.distance, rear.laneOffset);
-              rear.x = pose.x;
-              rear.z = pose.z;
-              if (rear.mesh) rear.mesh.position.set(rear.x, 0, rear.z);
-            }
-          }
-        }
-      }
-
-      // 2. Full pairwise 2D OBB SAT collision & minimum-gap audit
-      let frameCollisions = 0;
-      let minCenterBumperGap = Infinity;
-      for (let i = 0; i < vehicles.length; i++) {
-        const a = vehicles[i];
-        const obbA = a.getOBB(0, 0);
-        for (let j = i + 1; j < vehicles.length; j++) {
-          const b = vehicles[j];
-          const dx = a.x - b.x;
-          const dz = a.z - b.z;
-          const d2 = dx * dx + dz * dz;
-          if (d2 > 400) continue; // >20m apart cannot collide
-
-          const hit = checkOBBOverlap(obbA, b.getOBB(0, 0));
-          if (hit.collided) {
-            frameCollisions++;
-          } else if (a.approach === b.approach && a.laneIdx === b.laneIdx) {
-            const gap = Math.abs(a.distance - b.distance) - (a.halfL + b.halfL);
-            if (gap < minCenterBumperGap) minCenterBumperGap = gap;
-          }
-        }
-      }
-      totalCollisionsDetected += frameCollisions;
-      return { frameCollisions, minCenterBumperGap };
-    }
-
-    // -------------------------------------------------------------
-    // 10. VAC V-BOT ENGINE (EXACT SensorWeightingEngine + DZP + EMERGENCY + CLEARANCE)
-    // -------------------------------------------------------------
-    let currentPhase = 0; // 0: NS Green, 1: NS Yellow, 2: EW Green, 3: EW Yellow
-    let phaseTimer = 0;
-    const MIN_GREEN = 10;
-    const MAX_GREEN = 45;
-    const YELLOW_TIME = 3.5;
-
-    const V_LIMIT = 13.89;
-    const LAMBDA = 0.015;
-    const BETA = 0.75;
-    const W_S1 = 4.0, W_S2 = 8.0, W_S3 = 2.5;
-
-    function computeSensorWeight(distance, speed) {
-      const decay = 1.0 / (1.0 + LAMBDA * distance);
-      const urgency = 1.0 + BETA * (Math.max(0.0, speed) / V_LIMIT);
-      return decay * urgency;
-    }
-
-    function evaluateApproachUrgency(arm) {
-      const x1 = computeSensorWeight(15.0, 0.0);
-      const s1Score = W_S1 * arm.s1Count;
-
-      const x2 = computeSensorWeight(50.0, arm.s2Speed);
-      const s2Score = W_S2 * (arm.s2Risk ? 2.0 : arm.s2Count);
-
-      const x3 = computeSensorWeight(100.0, arm.s3Speed);
-      const etaFactor = arm.s3Eta < 999 ? Math.max(0.0, 1.0 - (arm.s3Eta / 15.0)) : 0.0;
-      const s3Score = W_S3 * (arm.s3Count + 2.0 * etaFactor);
-
-      return (x1 * s1Score) + (x2 * s2Score) + (x3 * s3Score);
-    }
-
-    let isVacMode = true;
-    let totalDzpHolds = 0;
-    let wasDilemmaActive = false;
-
-    function getIntersectionOccupancy() {
-      let nsInside = false;
-      let ewInside = false;
-      for (let i = 0; i < vehicles.length; i++) {
-        const v = vehicles[i];
-        if (v.isInJunctionBox(1.2)) {
-          if (v.approach === 'N' || v.approach === 'S') nsInside = true;
-          else ewInside = true;
-        }
-      }
-      return { nsInside, ewInside };
-    }
-
-    function evaluateSignals(dt) {
-      phaseTimer += dt;
-
-      const n = getArmMetrics('N');
-      const s = getArmMetrics('S');
-      const e = getArmMetrics('E');
-      const w = getArmMetrics('W');
-
-      const urgNS = evaluateApproachUrgency(n) + evaluateApproachUrgency(s);
-      const urgEW = evaluateApproachUrgency(e) + evaluateApproachUrgency(w);
-
-      updateTelemetryUI(n, s, e, w, urgNS, urgEW);
-
-      const isNS = (currentPhase === 0 || currentPhase === 1);
-      const isYellow = (currentPhase === 1 || currentPhase === 3);
+    function updateHUD(fps) {
+      const nsSig = simCore.getAxisSignal("N");
+      const ewSig = simCore.getAxisSignal("E");
 
       trafficLights.forEach(({ dir, tl }) => {
-        if (dir === 'NS') tl.setPhase(isNS ? (isYellow ? 'yellow' : 'green') : 'red');
-        else tl.setPhase(!isNS ? (isYellow ? 'yellow' : 'green') : 'red');
+        tl.setPhase(dir === "NS" ? nsSig : ewSig);
       });
 
-      if (typeof document !== "undefined") {
-        const phaseBadge = document.getElementById("phase-badge");
-        const phaseText = document.getElementById("phase-text");
-        if (phaseBadge && phaseText) {
-          phaseBadge.className = `hud-card status-badge ${isYellow ? 'badge-yellow' : 'badge-green'}`;
-          phaseText.innerText = `${isNS ? 'NORTH-SOUTH' : 'EAST-WEST'} ${isYellow ? 'YELLOW' : 'GREEN'} (${Math.floor(phaseTimer)}s)`;
-        }
-      }
+      const phaseBadge = document.getElementById("phase-badge");
+      const phaseText = document.getElementById("phase-text");
 
-      const setAlertVisible = (id, show) => {
-        if (typeof document !== "undefined") {
-          const el = document.getElementById(id);
-          if (el) el.style.display = show ? "block" : "none";
-        }
-      };
-
-      if (isYellow) {
-        setAlertVisible("dzp-alert", false);
-        wasDilemmaActive = false;
-        if (phaseTimer >= YELLOW_TIME) {
-          currentPhase = (currentPhase + 1) % 4;
-          phaseTimer = 0;
-        }
-        return;
-      }
-
-      if (!isVacMode) {
-        setAlertVisible("dzp-alert", false);
-        setAlertVisible("evp-alert", false);
-        if (phaseTimer >= 28) {
-          currentPhase = (currentPhase + 1) % 4;
-          phaseTimer = 0;
-        }
-        return;
-      }
-
-      // 1. Emergency Vehicle Preemption (Ambulance within 120m)
-      const nsEmergency = n.hasEmergency || s.hasEmergency;
-      const ewEmergency = e.hasEmergency || w.hasEmergency;
-
-      if (nsEmergency || ewEmergency) {
-        setAlertVisible("evp-alert", true);
-        if (nsEmergency && !isNS && phaseTimer >= 4) {
-          currentPhase = 3; // EW Yellow -> NS Green
-          phaseTimer = 0;
-          return;
-        }
-        if (ewEmergency && isNS && phaseTimer >= 4) {
-          currentPhase = 1; // NS Yellow -> EW Green
-          phaseTimer = 0;
-          return;
-        }
-        if ((nsEmergency && isNS) || (ewEmergency && !isNS)) {
-          return; // Hold green corridor until ambulance clears
-        }
+      if (simCore.inAllRedClearance) {
+        phaseBadge.className = "hud-card status-badge badge-red";
+        phaseText.innerText = `ALL-RED CLEARANCE (${simCore.allRedTimer.toFixed(1)}s)`;
       } else {
-        setAlertVisible("evp-alert", false);
+        const isNS = (simCore.currentPhase === 0 || simCore.currentPhase === 1);
+        const isYellow = (simCore.currentPhase === 1 || simCore.currentPhase === 3);
+        phaseBadge.className = `hud-card status-badge ${isYellow ? "badge-yellow" : "badge-green"}`;
+        phaseText.innerText = `${isNS ? "NORTH-SOUTH" : "EAST-WEST"} ${isYellow ? "YELLOW" : "GREEN"} (${Math.floor(simCore.phaseTimer)}s)`;
       }
 
-      // 2. Dilemma Zone Protection (DZP) Check
-      const activeStats = isNS ? [n, s] : [e, w];
-      const dilemmaDetected = activeStats.some(arm => arm.s2Risk && phaseTimer < MAX_GREEN);
+      document.getElementById("dzp-alert").style.display = simCore.dilemmaActiveNow ? "block" : "none";
+      document.getElementById("evp-alert").style.display = simCore.emergencyActiveNow ? "block" : "none";
 
-      if (dilemmaDetected) {
-        setAlertVisible("dzp-alert", true);
-        if (!wasDilemmaActive) {
-          totalDzpHolds++;
-          if (typeof document !== "undefined") {
-            const el = document.getElementById("stat-holds");
-            if (el) el.innerText = totalDzpHolds;
-          }
-        }
-        wasDilemmaActive = true;
-        return;
-      } else {
-        setAlertVisible("dzp-alert", false);
-        wasDilemmaActive = false;
-      }
-
-      // 3. Min / Max Green Envelopes
-      if (phaseTimer < MIN_GREEN) return;
-      if (phaseTimer >= MAX_GREEN) {
-        currentPhase = (currentPhase + 1) % 4;
-        phaseTimer = 0;
-        return;
-      }
-
-      // 4. Urgency Switching (f(R,G,R,G) = g(sum x_i * S_i))
-      const activeUrgency = isNS ? urgNS : urgEW;
-      const opposingUrgency = isNS ? urgEW : urgNS;
-
-      if ((opposingUrgency - activeUrgency) >= 4.0 || (activeUrgency < 0.5 && opposingUrgency > 1.5)) {
-        currentPhase = (currentPhase + 1) % 4;
-        phaseTimer = 0;
-      }
-    }
-
-    function getArmMetrics(app) {
-      let s1 = 0, s2 = 0, s3 = 0, s2Spd = 0, s3Spd = 0, queue = 0;
-      let s2Risk = false, hasEmergency = false;
-
-      vehicles.forEach(v => {
-        if (v.approach === app && v.distance > 0) {
-          if (v.isEmergency && v.distance <= 125) hasEmergency = true;
-          if (v.distance <= STOPLINE_DIST + 10) {
-            s1++;
-            if (v.speed < 1.2) queue++;
-          }
-          if (v.distance >= 38 && v.distance <= 62) {
-            s2++;
-            s2Spd = Math.max(s2Spd, v.speed);
-            if (v.speed >= 7.0) s2Risk = true;
-          }
-          if (v.distance >= 70 && v.distance <= 118) {
-            s3++;
-            s3Spd = Math.max(s3Spd, v.speed);
-          }
-        }
-      });
-
-      const s3Eta = (s3 > 0 && s3Spd > 1.0) ? (100.0 / s3Spd) : 999.0;
-      return {
-        s1Count: s1, s2Count: s2, s3Count: s3,
-        s2Speed: s2Spd, s3Speed: s3Spd, s3Eta,
-        s2Risk, queueCount: queue, hasEmergency
-      };
-    }
-
-    function updateTelemetryUI(n, s, e, w, urgNS, urgEW) {
-      if (typeof document === "undefined") return;
-      for (const [key, arm] of [['n', n], ['s', s], ['e', e], ['w', w]]) {
-        const s1El = document.getElementById(`s1-${key}`);
-        if (s1El) s1El.innerText = `${arm.s1Count} veh`;
+      const arms = simCore.lastArmMetrics;
+      for (const [key, arm] of [["n", arms.N], ["s", arms.S], ["e", arms.E], ["w", arms.W]]) {
+        document.getElementById(`s1-${key}`).innerText = `${arm.s1Count} veh`;
         const s2El = document.getElementById(`s2-${key}`);
-        if (s2El) {
-          s2El.innerText = arm.s2Risk ? "⚠️ DILEMMA" : "CLEAR";
-          s2El.style.color = arm.s2Risk ? "#f59e0b" : "#10b981";
-        }
-        const s3El = document.getElementById(`s3-${key}`);
-        if (s3El) s3El.innerText = `${arm.s3Count} (${arm.s3Speed.toFixed(1)} m/s)`;
+        s2El.innerText = arm.s2Risk ? "⚠️ DILEMMA" : "CLEAR";
+        s2El.style.color = arm.s2Risk ? "#f59e0b" : "#10b981";
+        document.getElementById(`s3-${key}`).innerText = `${arm.s3Count} (${arm.s3Speed.toFixed(1)} m/s)`;
       }
 
-      const nsVal = document.getElementById("urg-ns-val");
-      const ewVal = document.getElementById("urg-ew-val");
-      const nsBar = document.getElementById("urg-ns-bar");
-      const ewBar = document.getElementById("urg-ew-bar");
-      if (nsVal) nsVal.innerText = urgNS.toFixed(1);
-      if (ewVal) ewVal.innerText = urgEW.toFixed(1);
-      if (nsBar) nsBar.style.width = `${Math.min(100, (urgNS / 35.0) * 100)}%`;
-      if (ewBar) ewBar.style.width = `${Math.min(100, (urgEW / 35.0) * 100)}%`;
+      document.getElementById("urg-ns-val").innerText = simCore.lastUrgencyNS.toFixed(1);
+      document.getElementById("urg-ew-val").innerText = simCore.lastUrgencyEW.toFixed(1);
+      document.getElementById("urg-ns-bar").style.width = `${Math.min(100, (simCore.lastUrgencyNS / 35.0) * 100)}%`;
+      document.getElementById("urg-ew-bar").style.width = `${Math.min(100, (simCore.lastUrgencyEW / 35.0) * 100)}%`;
 
-      const totalQueue = n.queueCount + s.queueCount + e.queueCount + w.queueCount;
-      const qEl = document.getElementById("stat-queue");
-      if (qEl) qEl.innerText = totalQueue;
+      const totalQueue = arms.N.queueCount + arms.S.queueCount + arms.E.queueCount + arms.W.queueCount;
+      document.getElementById("stat-served").innerText = simCore.totalPassed;
+      document.getElementById("stat-queue").innerText = totalQueue;
+      document.getElementById("stat-holds").innerText = simCore.totalDzpHolds;
+
+      const collEl = document.getElementById("stat-collisions");
+      collEl.innerText = simCore.collisionsDetected;
+      collEl.style.color = simCore.collisionsDetected === 0 ? "#10b981" : "#ef4444";
+
+      document.getElementById("stat-lc").innerText = simCore.laneChangesCount;
+      document.getElementById("stat-fps").innerText = Math.round(fps);
     }
 
     // -------------------------------------------------------------
-    // 11. COLLISION-SAFE SPAWNER & INTERACTIVE CONTROLS
+    // 9. INTERACTIVE CONTROLS
     // -------------------------------------------------------------
-    const APPROACHES = ['N', 'S', 'E', 'W'];
-    let spawnCounter = 0;
-
-    function canSpawnSafely(approach, laneIdx, candidateDist, halfLen) {
-      for (let i = 0; i < vehicles.length; i++) {
-        const v = vehicles[i];
-        if (v.approach !== approach || !v.occupiesLane(laneIdx)) continue;
-        const centerDist = Math.abs(candidateDist - v.distance);
-        if (centerDist < (halfLen + v.halfL + 6.5)) {
-          return false;
-        }
-      }
-      return true;
-    }
-
-    function spawnCar(app = null, forceType = null, forceLane = null) {
-      const approach = app || APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
-      const laneIdx = forceLane !== null ? forceLane : (Math.random() < 0.5 ? 0 : 1);
-      const r = Math.random();
-      const type = forceType || (r < 0.14 ? "bus" : r < 0.42 ? "suv" : "sedan");
-      const halfL = VEHICLE_SPECS[type].length / 2;
-
-      // Search for nearest collision-free entry position behind 152m (up to 210m)
-      let spawnDist = 152 + Math.random() * 10;
-      let placed = false;
-      for (let attempt = 0; attempt < 6; attempt++) {
-        if (canSpawnSafely(approach, laneIdx, spawnDist, halfL)) {
-          placed = true;
-          break;
-        }
-        spawnDist += 12.5;
-      }
-      if (!placed) return null; // Entry queue saturated — defer cleanly
-
-      const v = new Vehicle3D(approach, type, laneIdx, spawnDist);
-      vehicles.push(v);
-      return v;
-    }
-
-    // Initial balanced fleet spaced safely across arms & lanes
-    for (let i = 0; i < 10; i++) {
-      spawnCar(APPROACHES[i % 4], null, i % 2);
-    }
-
     function spawnTrafficSurge() {
       for (let i = 0; i < 14; i++) {
-        const app = APPROACHES[i % 4];
-        const lane = (i >> 2) % 2;
-        setTimeout(() => spawnCar(app, null, lane), i * 160);
+        setTimeout(() => simCore.spawnVehicle(), i * 190);
       }
     }
 
     function dispatchAmbulance() {
-      const approach = APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
-      spawnCar(approach, "ambulance", 0);
+      const app = APPROACHES[Math.floor(Math.random() * APPROACHES.length)];
+      simCore.spawnVehicle(app, "ambulance", 0);
     }
 
     function toggleController() {
-      isVacMode = !isVacMode;
+      simCore.isVacMode = !simCore.isVacMode;
       const btn = document.getElementById("btn-toggle-ctrl");
       const tag = document.getElementById("ctrl-mode");
-      if (isVacMode) {
+      if (simCore.isVacMode) {
         btn.innerText = "🤖 Controller: VAC V-BOT";
         btn.classList.add("btn-active");
         tag.innerText = "VAC V-BOT";
@@ -2080,6 +2162,13 @@
       document.getElementById("btn-sensors").innerText = sensorsGroup.visible ? "📡 Sensors: ON" : "📡 Sensors: OFF";
     }
 
+    function toggleOBBVisuals() {
+      showOBBOverlays = !showOBBOverlays;
+      const btn = document.getElementById("btn-obb");
+      btn.innerText = showOBBOverlays ? "🛡️ Safety OBB: ON" : "🛡️ Safety OBB: OFF";
+      btn.classList.toggle("btn-active", showOBBOverlays);
+    }
+
     let isNight = true;
     function toggleTimeOfDay() {
       isNight = !isNight;
@@ -2087,142 +2176,75 @@
       if (isNight) {
         scene.background.setHex(0x070b14);
         scene.fog.color.setHex(0x070b14);
-        ambientLight.intensity = 0.58;
-        dirLight.intensity = 0.92;
+        hemiLight.intensity = 0.55;
+        dirLight.intensity = 0.95;
         lampGlowMat.emissiveIntensity = 1.2;
         btn.innerText = "🌃 Night Cyberpunk";
       } else {
         scene.background.setHex(0xdbeafe);
         scene.fog.color.setHex(0xdbeafe);
-        ambientLight.intensity = 1.08;
-        dirLight.intensity = 1.25;
+        hemiLight.intensity = 1.05;
+        dirLight.intensity = 1.3;
         lampGlowMat.emissiveIntensity = 0.1;
         btn.innerText = "☀️ Daylight City";
       }
     }
 
     function resetSimulation() {
-      while (vehicles.length > 0) vehicles.pop().destroy();
-      totalPassed = 0;
-      totalDzpHolds = 0;
-      totalLaneChanges = 0;
-      totalCollisionsDetected = 0;
-      currentPhase = 0;
-      phaseTimer = 0;
-      if (typeof document !== "undefined") {
-        document.getElementById("stat-served").innerText = "0";
-        document.getElementById("stat-holds").innerText = "0";
-        document.getElementById("stat-lanes").innerText = "0";
-        document.getElementById("diag-collisions").innerText = "0";
-      }
-      for (let i = 0; i < 8; i++) spawnCar(APPROACHES[i % 4], null, i % 2);
+      for (const mesh of meshRegistry.values()) scene.remove(mesh);
+      meshRegistry.clear();
+      simCore.reset(8);
     }
 
     function setCameraView(preset) {
       if (preset === 'iso') {
-        camFlyTargetPos = new THREE.Vector3(114, 88, 124);
+        camFlyTargetPos = new THREE.Vector3(118, 92, 128);
         camFlyTargetLook = new THREE.Vector3(0, 0, 0);
       } else if (preset === 'top') {
         camFlyTargetPos = new THREE.Vector3(0, 195, 0.1);
         camFlyTargetLook = new THREE.Vector3(0, 0, 0);
       } else if (preset === 'north') {
         camFlyTargetPos = new THREE.Vector3(-HALF_ROAD / 2, 5.2, 96);
-        camFlyTargetLook = new THREE.Vector3(-HALF_ROAD / 2, 2.2, 0);
+        camFlyTargetLook = new THREE.Vector3(-HALF_ROAD / 2, 2.5, 0);
       } else if (preset === 'east') {
         camFlyTargetPos = new THREE.Vector3(96, 5.2, HALF_ROAD / 2);
-        camFlyTargetLook = new THREE.Vector3(0, 2.2, HALF_ROAD / 2);
+        camFlyTargetLook = new THREE.Vector3(0, 2.5, HALF_ROAD / 2);
       }
     }
 
     // -------------------------------------------------------------
-    // 12. FRAME-RATE-INDEPENDENT TWO-PASS SIMULATION STEP
-    // -------------------------------------------------------------
-    let simElapsedTime = 0;
-    let lastAuditStats = { frameCollisions: 0, minCenterBumperGap: Infinity };
-
-    function stepSimulation(rawDt, spawnRateSec = 1.65) {
-      const clampedDt = Math.min(rawDt, 0.05);
-      const numSubsteps = Math.max(1, Math.ceil(clampedDt / (1 / 60)));
-      const subDt = clampedDt / numSubsteps;
-
-      for (let s = 0; s < numSubsteps; s++) {
-        simElapsedTime += subDt;
-        spawnCounter += subDt;
-        if (spawnCounter >= spawnRateSec) {
-          spawnCar();
-          spawnCounter = 0;
-        }
-
-        evaluateSignals(subDt);
-
-        const isNS = (currentPhase === 0 || currentPhase === 1);
-        const isYellow = (currentPhase === 1 || currentPhase === 3);
-        const nsSig = isNS ? (isYellow ? 'yellow' : 'green') : 'red';
-        const ewSig = !isNS ? (isYellow ? 'yellow' : 'green') : 'red';
-
-        const occupancy = getIntersectionOccupancy();
-
-        // Pass 1: Plan controls using immutable current-step world snapshot
-        for (let i = 0; i < vehicles.length; i++) {
-          const v = vehicles[i];
-          const isVehicleNS = (v.approach === 'N' || v.approach === 'S');
-          const sig = isVehicleNS ? nsSig : ewSig;
-          const blockedByPerp = isVehicleNS ? occupancy.ewInside : occupancy.nsInside;
-          v.planControl(subDt, sig, vehicles, blockedByPerp);
-        }
-
-        // Pass 2: Synchronously integrate physics & spline trajectories
-        for (let i = 0; i < vehicles.length; i++) {
-          vehicles[i].integrate(subDt, simElapsedTime);
-        }
-
-        // Pass 3: Enforce non-overlap invariants & audit all OBB pairs
-        lastAuditStats = enforceSafetyAndAuditOBB();
-
-        // Cleanup exited vehicles
-        for (let i = vehicles.length - 1; i >= 0; i--) {
-          if (vehicles[i].distance < -165) {
-            vehicles[i].destroy();
-            vehicles.splice(i, 1);
-          }
-        }
-      }
-      return lastAuditStats;
-    }
-
-    // -------------------------------------------------------------
-    // 13. MAIN RENDER LOOP
+    // 10. FIXED-TIMESTEP PHYSICS LOOP + RENDER LOOP
     // -------------------------------------------------------------
     const clock = new THREE.Clock();
-    let fpsFrames = 0;
-    let fpsTimer = 0;
+    const FIXED_SUBSTEP = 1.0 / 60.0;
+    let physicsAccum = 0.0;
+    let smoothedFps = 60.0;
 
     function animate() {
       requestAnimationFrame(animate);
 
-      const dt = clock.getDelta();
-      const audit = stepSimulation(dt);
+      const rawDt = clock.getDelta();
+      const dt = Math.min(rawDt, 0.05);
+      const t = clock.getElapsedTime();
 
-      // Update diagnostics HUD (~10Hz / smooth)
-      fpsFrames++;
-      fpsTimer += dt;
-      if (fpsTimer >= 0.4) {
-        const fps = Math.round(fpsFrames / fpsTimer);
-        document.getElementById("diag-fps").innerText = fps;
-        document.getElementById("diag-active").innerText = vehicles.length;
-        const colEl = document.getElementById("diag-collisions");
-        colEl.innerText = totalCollisionsDetected;
-        colEl.style.color = totalCollisionsDetected === 0 ? "#10b981" : "#ef4444";
-        document.getElementById("diag-mingap").innerText =
-          Number.isFinite(audit.minCenterBumperGap) ? `${audit.minCenterBumperGap.toFixed(1)}m` : "--";
-        fpsFrames = 0;
-        fpsTimer = 0;
+      if (rawDt > 0.001) {
+        smoothedFps = smoothedFps * 0.92 + (1.0 / rawDt) * 0.08;
       }
 
+      // Frame-rate independent fixed sub-stepping for deterministic collision avoidance
+      physicsAccum += dt;
+      while (physicsAccum >= FIXED_SUBSTEP) {
+        simCore.step(FIXED_SUBSTEP, 1.65);
+        physicsAccum -= FIXED_SUBSTEP;
+      }
+
+      syncVisualMeshes(dt, t);
+      updateHUD(smoothedFps);
+
       // Animated Radar Pulse Scan & Dilemma Glow
-      s2Mat.opacity = 0.30 + Math.sin(simElapsedTime * 4.5) * 0.15;
-      radarMat.opacity = 0.15 + Math.cos(simElapsedTime * 3.5) * 0.08;
-      const scanProgress = (simElapsedTime * 0.65) % 1.0;
+      s2Mat.opacity = 0.30 + Math.sin(t * 4.5) * 0.15;
+      radarMat.opacity = 0.15 + Math.cos(t * 3.5) * 0.08;
+      const scanProgress = (t * 0.65) % 1.0;
       const scanDist = RADAR_DIST - scanProgress * 34;
       const ringScale = 0.4 + scanProgress * 1.1;
       radarRings.forEach(ring => {
@@ -2236,7 +2258,7 @@
       pulseRingMat.opacity = (1.0 - scanProgress) * 0.65;
 
       // Smooth Camera Flight
-      if (camFlyTargetPos && camFlyTargetLook && controls) {
+      if (camFlyTargetPos && camFlyTargetLook) {
         camera.position.lerp(camFlyTargetPos, 0.08);
         controls.target.lerp(camFlyTargetLook, 0.08);
         if (camera.position.distanceTo(camFlyTargetPos) < 0.5) {
@@ -2245,22 +2267,17 @@
         }
       }
 
-      if (controls) controls.update();
-      if (renderer) renderer.render(scene, camera);
+      controls.update();
+      renderer.render(scene, camera);
     }
 
-    if (typeof window !== "undefined") {
-      window.addEventListener('resize', () => {
-        if (!renderer) return;
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-    }
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
 
-    if (!IS_HEADLESS) {
-      animate();
-    }
+    animate();
   </script>
 </body>
 </html>
