@@ -17,16 +17,22 @@ WORKDIR /app
 # Copy dependency definition
 COPY requirements.txt .
 
-# Install dependencies (CPU PyTorch to keep image lightweight)
+# Install dependencies (CPU PyTorch + headless OpenCV to keep image lightweight)
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    pip uninstall -y opencv-python opencv-contrib-python || true && \
+    pip install --no-cache-dir --force-reinstall --no-deps opencv-python-headless>=4.8.0
 
 # Copy application files
 COPY . .
 
-# Expose port
+# Ensure writable data/sumo dirs for non-root cloud containers (e.g. Hugging Face Spaces)
+RUN mkdir -p /app/data/results /app/sumo/routes && \
+    chmod -R 777 /app/data /app/sumo/routes /app/sumo/network
+
+# Expose default port
 EXPOSE 8000
 
-# Start Uvicorn server respecting Render's dynamic PORT
+# Start Uvicorn server respecting cloud platform PORT (e.g., 8000 or 7860)
 CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
